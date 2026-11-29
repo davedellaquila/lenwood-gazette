@@ -432,13 +432,18 @@ p:not(.meta)` ladders from their 13.5px / 16px designed sizes).**
   a section headline) SCALES — intro paragraphs count as prose.** Section
   headlines and small-caps kickers stay FIXED. Photo captions are
   UNMARKED so far (no ruling; leave them as they are until marked).
-  Lenwood application: our section intros are ordinary prose paragraphs
-  inside the scaled containers and already move with the control
-  (confirmed by measurement in the parity build — e.g. the Car Shows
-  intro). The Hill & Mountain Roads panel is a pinned feature block
-  (Dave's pin, above), so its contents keep their designed size as a
-  block; that pin is the standing exception, not a violation of this
-  mark.
+  Lenwood application: prose intros inside the scaled containers move
+  with the control as section prose. Our one standfirst DECK line in an
+  unpinned section — the Car Shows deck ("South Bay first · This weekend
+  first · …"), a .meta-styled sentence under the section headline —
+  counts as prose under this mark: it carries class `deck` and scales
+  from its 12px designed size on its own ladder in the fsctl-style
+  block. Rebuilds keep the `deck` class on that line (and add it to any
+  future section deck in an unpinned section); pure label kickers keep
+  the fixed .meta size and never get the class. The Hill & Mountain
+  Roads panel is a pinned feature block (Dave's pin, above), so its
+  contents keep their designed size as a block; that pin is the
+  standing exception, not a violation of this mark.
 - **MARK #5 (provisional) — NOT APPLICABLE to Lenwood: this paper carries
   no Zen for Today card** (checked Nov 28, 2026: no Zen content in the
   paper). The mark, for the record and for any future quote card here: the
