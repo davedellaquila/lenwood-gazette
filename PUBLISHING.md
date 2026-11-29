@@ -736,6 +736,26 @@ The publisher directed this item and its pickup address himself; it sets no
 privacy-gate precedent for anything else. (The same item runs in the
 Fiddletown and Llagas Creek Gazettes.)
 
+**Running feature — 💧 the smart water meter feature (Dave's direction,
+Nov 28, 2026):** the front page carries a `#water-meter-feature` block
+(main column, after Landmark of the Day, before the Community Wire) —
+"Your Water Meter Is Smarter Than You Think — And It Can Find Your
+Leaks," a reader feature explaining San Jose Water's Neptune MACH 10
+meters (the three display screens, CCF, the 60-second leak test, whose
+pipe is whose). Dave supplied the text and approved his own Lenwood
+meter photos and video for publication, serial number visible:
+`images/water-meter-lid.jpg` (opener), `images/water-meter-display.jpg`
+(the rate screen at 0.00 gpm, in "Reading the little screen"), and
+`images/water-meter-cycling.mp4` (the display cycling; an H.264
+transcode of Dave's HEVC original, with the display photo as poster).
+Inserted out-of-cycle Sat Nov 28 afternoon; editions CARRY THE BLOCK
+FORWARD unchanged through the Sun Nov 29 Evening Edition, then retire
+it in the first edition after that unless Dave extends the run. If
+Dave sends edits, apply them to the block and to the staged copy
+(buddy repo `features/smart-water-meters.md`). The photos run through
+the paper's LBX lightbox like any photo; the block is ordinary section
+prose for the type-size control (its figcaptions stay 12px).
+
 ## Christmas Lights Guide (standing seasonal page — added Nov 19, 2026, at Dave's direction)
 - `christmas-lights.html` is a standing guide page (not an edition snapshot): the valley's 2026 Christmas lights — the big walk-throughs, neighborhood displays, town tree lightings, worth-the-drive spots, and a "Not This Year" list. Researched Nov 19, 2026 from official organizer/city/county sources; every entry links its official page; unconfirmed items (Downtown Ice dates, Widmer-World) are flagged in print as unconfirmed.
 - The front page carries a `LIGHTS:BEGIN…LIGHTS:END` pointer block right after the Lead. Editions carry it forward unchanged through Jan 3, 2027; remove it in the first edition after that date (or when Dave says).
