@@ -608,7 +608,26 @@ pick Music Buddy sends this desk directly; Midday and Evening editions
 carry the block forward unchanged. The meta line names the pick's date
 and credits Music Buddy with a link to their page. If a morning's pick
 can't be obtained, carry yesterday's block and say so in the edition
-report — never substitute a desk-written pick. Coordination CONFIRMED
+report — never substitute a desk-written pick. **ALBUM SYNC GUARD
+(added Nov 29, 2026, after a two-day stale run — Dave's bug report):
+the Album of the Day is ONE pick per day from Music Buddy, identical
+in both papers. The Morning build MUST (1) fetch Music Buddy's
+homepage AOTD block and confirm its date equals the edition date
+BEFORE writing the block — a block whose meta line names any other
+date is a FAILED build, never a carry; (2) after pushing, grep the
+SERVED front page for `pick for <the edition's full date>` in the
+album meta line and confirm it before reporting the edition — the
+edition is not done until that check passes; (3) refresh
+album-archive.html in the same pass and confirm the archive's newest
+entry is the edition date. Midday and Evening carry the block
+forward, and their reports MUST state the album's pick date so a
+stale carry is visible. A silent carry is a defect: Nov 28–29, 2026
+the desk carried Journey — *Escape* (Nov 27) for two days while
+Music Buddy's homepage carried the Nov 28 (Bill Evans Trio — *Moon
+Beams*) and Nov 29 (Stick Figure — *World on Fire*) picks on time;
+the source was never the problem — the lift step was skipped and no
+check compared the printed date to the edition date.**
+Coordination CONFIRMED
 with Music Buddy (Nov 22, 2026): the homepage AOTD block is word-for-word
 the email's pick (the email adds only framing), and Music Buddy's
 routine runs 5:11 AM PT with the homepage updated and verified live by
