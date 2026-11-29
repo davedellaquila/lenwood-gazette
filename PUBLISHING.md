@@ -370,33 +370,45 @@ scaling those makes them wrap weird. The model: prose inside a section scales;
 everything structural or feature-boxed doesn't.** (The weather block was named
 as a fixed example in the first version of this refinement; Dave WITHDREW that
 example the same morning — see MARK #1 below.)
-**TYPE-SCOPE MARKS (Dave, Sat Nov 28, 2026 — he is marking elements one by
-one and his marks are the spec; HOLD finalizing the implementation until he
-says he's done marking, then implement the whole set at once). BUILD HOLD
-(update, Sat Nov 28, 08:01 PT): Dave said "let's see how that looks" — the
-Fiddletown desk is building the scope from Marks #1–#3 and republishing so
-he can review the look on that paper FIRST. Lenwood's type-scope build
-stays held until Dave has seen Fiddletown's and gives the word; the marks
-below stand as the spec meanwhile:**
-**RANGE SPEC for the held build (Dave, Sat Nov 28, 08:03 PT): the control's
-range SHRINKS — the current maximum is too big. The new maximum body-copy
-size is about what is currently halfway (or just above) on the control:
-current step 4–5 of 7 becomes the max (on the current ladder — container
-16 / 20 / 24.8 / 31.2 / 39.2 / 48.8 / 60.8px — that is a new ceiling in the
-31.2–39.2px range). The current minimum stays the minimum, and the steps
-redistribute evenly across the reduced range. This SUPERSEDES the Nov 27,
-2026 widen-the-steps asks (the +15% ladder, then the +25% ladder topping
-out at 380%). Fiddletown is building to this now; when Dave gives Lenwood
-the word, this range ships as part of the same package as the marks, with
-the exact ceiling matched to Fiddletown's approved build.**
+**TYPE-SCOPE MARKS (Dave, Sat Nov 28, 2026 — he marked elements one by one
+and his marks are the spec; the set below is the settled scope). PARITY
+RULING + BUILD (Dave, Sat Nov 28, ~16:00 PT): apply the SAME type-size
+rules to Lenwood as are in effect for the Fiddletown Gazette — full
+parity. The earlier build hold is LIFTED and the package is IMPLEMENTED
+on the front page: the range (below) already landed in build 57d4b99;
+the marked-element scope landed the same afternoon. Settled scope —
+SCALES: the weatherbug under the masthead; the Lead's summary paragraph;
+event cards' title, venue/location line and description; section
+intro/deck paragraphs; (Fiddletown's Zen saying + reflection — Lenwood
+has no Zen card). FIXED: headlines and section headlines, small-caps
+kickers, photo captions, the masthead, the tip jar, event-card time
+labels and SOURCE lines, quote-card attribution lines, and the pinned
+feature blocks (Hill & Mountain Roads, the Wineries directory, the
+Landmark card).**
+**RANGE (Dave, Sat Nov 28, 08:03 PT; LANDED in build 57d4b99): the
+control's range SHRANK — the old 60.8px maximum was too big. The ladder
+is now 16 / 20.7 / 25.3 / 30 / 34.7 / 39.3 / 44px, redistributed evenly
+from the unchanged 16px minimum to the new 44px maximum (≈ the old step
+4–5 of 7). This SUPERSEDES the Nov 27, 2026 widen-the-steps asks (the
++15% ladder, then the +25% ladder topping out at 380%).**
+**BUILDER CONVENTION for event items (from the parity build): every
+event item in Today in the Valley, The Week Ahead and Car Shows is
+emitted as `<p><b><span class="ev-time">DATE/TIME</span> — TITLE</b> ·
+VENUE — DESCRIPTION <span class="ev-src">Source: …</span></p>` — the
+ev-time span carries the item's leading date/time label (time-only in
+Today, date+time in The Week Ahead and Car Shows) and the ev-src span
+carries the trailing "Source: …" line; both are pinned at 16px by the
+fsctl stylesheet while the rest of the card scales. Rebuilds must emit
+and preserve these spans. The weatherbug and Lead rules live in the
+fsctl-style block (`html.fs-N .weatherbug` / `html.fs-N .lead
+p:not(.meta)` ladders from their 13.5px / 16px designed sizes).**
 - **MARK #1 — the weather/conditions summary block directly under the
   masthead (Lenwood's `.weatherbug`): SCALES.** (Marked first on the
   Fiddletown paper's dark conditions/road-status card; same mark applied to
   Lenwood's equivalent block.) Supersedes the withdrawn "weather block
-  fixed" example above. Implementation note for finalization: the
-  weatherbug currently sits outside the scaled containers at a fixed
-  13.5px — to scale it, bring it under the fs scale (e.g. an fs-level
-  font-size rule of its own, 13.5px at level 1 climbing the same ladder).
+  fixed" example above. IMPLEMENTED in the parity build: the fsctl-style
+  block carries an `html.fs-N .weatherbug` ladder from its 13.5px
+  designed size.
 - **MARK #2 (provisional) — the top summary paragraph (Lenwood's Lead body
   paragraph, the long prose paragraph near the top summarizing the day's
   events and weather): SCALES.** Circled by Dave with no caption on the
@@ -404,49 +416,44 @@ the exact ceiling matched to Fiddletown's approved build.**
   PROVISIONAL — Dave was told to correct it if he meant stays, and any flip
   will be relayed and recorded immediately. Supersedes (provisionally) the
   refinement's "summary paragraph fixed" example and the default below.
-  Implementation note for finalization: the Lead sits outside the scaled
-  containers at an inherited 16px — to scale it, give the Lead body
-  paragraph an fs-level font-size rule of its own (16px at level 1,
-  climbing the same ladder); the Lead's headline and meta stay fixed.
+  IMPLEMENTED in the parity build: the fsctl-style block carries an
+  `html.fs-N .lead p:not(.meta)` ladder from 16px; the Lead's headline
+  and meta stay fixed. (No longer provisional — Dave's parity ruling
+  adopted the settled Fiddletown spec, which includes this mark.)
 - **MARK #3 (provisional) — event cards: the event TITLE, the 📍 location
   line, and the DESCRIPTION paragraph SCALE. The TIME label at the card's
   top and the small-caps SOURCE/metadata line at the bottom stay FIXED**
-  (not circled — fixed by default). Provisional like MARK #2; any
-  correction will be relayed and recorded. Lenwood application: our event
-  items (Today in the Valley, The Week Ahead, Car Shows) currently scale
-  as whole paragraphs — title, location and description already move with
-  the control; at finalization the builder must give the time lead-in and
-  the source line the fixed treatment (their own spans/classes pinned at
-  the designed size — the `.meta` small-caps style is already px-fixed at
-  12px) so only the title/location/description scale.
+  (not circled — fixed by default). Was provisional like MARK #2; Dave's
+  parity ruling adopted it as settled. IMPLEMENTED in the parity build:
+  event items carry `.ev-time` / `.ev-src` spans pinned at 16px (see the
+  BUILDER CONVENTION above) while the title, location and description
+  scale with the section prose.
 - **MARK #4 — a section's INTRO/DECK paragraph (the prose paragraph under
   a section headline) SCALES — intro paragraphs count as prose.** Section
   headlines and small-caps kickers stay FIXED. Photo captions are
   UNMARKED so far (no ruling; leave them as they are until marked).
   Lenwood application: our section intros are ordinary prose paragraphs
-  inside the scaled containers and already move with the control; at
-  finalization, confirm no intro paragraph is px-pinned (the Hill &
-  Mountain Roads panel's small print measured px-fixed on Nov 28 — its
-  intro, if px-sized, joins the ladder; its data readouts are not prose).
+  inside the scaled containers and already move with the control
+  (confirmed by measurement in the parity build — e.g. the Car Shows
+  intro). The Hill & Mountain Roads panel is a pinned feature block
+  (Dave's pin, above), so its contents keep their designed size as a
+  block; that pin is the standing exception, not a violation of this
+  mark.
 - **MARK #5 (provisional) — NOT APPLICABLE to Lenwood: this paper carries
   no Zen for Today card** (checked Nov 28, 2026: no Zen content in the
   paper). The mark, for the record and for any future quote card here: the
   featured quoted line itself SCALES; the reflection prose scales under
   the general prose rule; the attribution line at the card's bottom is
   metadata — FIXED, like event-card SOURCE lines.
-- Defaults until marked otherwise: headlines/section headlines FIXED,
-  masthead FIXED, tip jar FIXED, section prose SCALES, the Lead's summary
-  paragraph SCALES (provisional, per MARK #2). On this paper the fixed pieces hold by construction —
-headlines are px-sized, and the weatherbug, the Lead, the safety banner and the
-guide-pointer banners all sit outside the scaled containers — and the desk
-VERIFIED it by measurement on Nov 28, 2026 (headless Chromium, min vs max level,
-1280px and 390px): masthead, tip jar, weatherbug (13.5px), Lead headline and
-summary paragraph (16px), section h2s (22px), safety banner, ticker and the
-Suggestion Box controls identical at both levels; only section prose moved
-(16 → 60.8px at max); zero horizontal overflow at either width. The guide pages
-and archive were spot-checked the same day — same behavior. Rebuilds must keep
-this scope: never move the Lead, the weatherbug or a feature banner inside a
-scaled container, and never size a headline in em.
+- Defaults: headlines/section headlines FIXED, masthead FIXED, tip jar
+  FIXED, section prose SCALES. (The desk's first measurement pass on
+  Nov 28, 2026 verified the pre-marks scope; the parity build was then
+  verified by rendered measurement at phone width, min vs max: the
+  weatherbug, Lead summary, event-card titles/descriptions and section
+  intros scale; masthead, headlines, tip jar, event time labels, source
+  lines and the pinned blocks measure identical at both levels; zero
+  horizontal overflow. Rebuilds must keep this scope and never size a
+  headline in em.)
 
 **Standing layout — top bar distribution (Dave's direction, Nov 22, 2026):**
 the top bar's items (paper name · nav · text-size control · reader count ·
