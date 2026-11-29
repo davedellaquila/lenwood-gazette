@@ -758,8 +758,10 @@ pipe is whose). Dave supplied the text and approved his own Lenwood
 meter photos and video for publication, serial number visible:
 `images/water-meter-lid.jpg` (opener), `images/water-meter-display.jpg`
 (the rate screen at 0.00 gpm, in "Reading the little screen"), and
-`images/water-meter-cycling.mp4` (the display cycling; an H.264
-transcode of Dave's HEVC original, with the display photo as poster).
+`images/water-meter-cycling.mp4` (the display cycling — Dave's own
+upright rotated copy, web-compressed to H.264; it superseded the
+desk's transcode of his sideways HEVC original on Nov 28; the
+display photo is the poster).
 Inserted out-of-cycle Sat Nov 28 afternoon; editions CARRY THE BLOCK
 FORWARD unchanged through the Sun Nov 29 Evening Edition, then retire
 it in the first edition after that unless Dave extends the run. If
