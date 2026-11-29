@@ -37,7 +37,8 @@
 .masthead.fx-smoke .fx-layer[data-fx="smoke"],
 .masthead.fx-twinkle .fx-layer[data-fx="twinkle"],
 .masthead.fx-leaves .fx-layer[data-fx="leaves"],
-.masthead.fx-snow .fx-layer[data-fx="snow"]{display:block}
+.masthead.fx-snow .fx-layer[data-fx="snow"],
+.masthead.fx-yule .fx-layer[data-fx="yule"]{display:block}
 /* smoke */
 .masthead .fx-puff{fill:#d9d3c5;opacity:0;transform-box:fill-box;transform-origin:center;animation-name:fxRise;animation-duration:7.5s;animation-timing-function:linear;animation-iteration-count:infinite}
 .masthead .fx-puff.p2{animation-delay:-1.9s}
@@ -55,10 +56,15 @@
 /* snow */
 .masthead .fx-flake{position:absolute;top:-14px;z-index:1;pointer-events:none;border-radius:50%;background:#a9c6d8;box-shadow:0 0 3px rgba(120,155,180,.55);opacity:0;animation-name:fxSnowFall;animation-timing-function:linear;animation-iteration-count:infinite}
 @keyframes fxSnowFall{0%{transform:translate3d(0,-14px,0);opacity:0}10%{opacity:.95}30%{transform:translate3d(10px,50px,0)}55%{transform:translate3d(-8px,100px,0)}80%{transform:translate3d(8px,145px,0);opacity:.9}100%{transform:translate3d(-4px,178px,0);opacity:0}}
+
+/* yule — the Christmas-season treatment: colored lights strung across the top of the masthead over a gentle snowfall */
+.masthead .fx-yule-bulb{position:absolute;width:9px;height:9px;border-radius:50%;z-index:1;pointer-events:none;animation:fxTwinkle 2.8s ease-in-out infinite}
+.masthead .fx-yule-bulb::before{content:'';position:absolute;left:50%;top:calc(-1 * var(--drop,6px));width:1px;height:var(--drop,6px);background:rgba(16,38,46,.4)}
 @media (prefers-reduced-motion: reduce){
   .masthead .fx-puff{animation:none;opacity:0}
   .masthead .fx-puff.p3{opacity:.32}
-  .masthead .fx-bulb,.masthead .fx-win,.masthead .fx-halo{animation:none}
+  .masthead .fx-bulb,.masthead .fx-yule-bulb,.masthead .fx-win,.masthead .fx-halo{animation:none}
+  .masthead .fx-yule-snow{display:none}
   .masthead .fx-layer[data-fx="leaves"],.masthead .fx-layer[data-fx="snow"]{display:none!important}
 }
 </style>
@@ -154,5 +160,36 @@
   <span class="fx-flake" style="left:87%; width:3px; height:3px; animation-duration:12.5s; animation-delay:-4.5s;"></span>
   <span class="fx-flake" style="left:93%; width:5px; height:5px; animation-duration:10s; animation-delay:-6.5s;"></span>
   <span class="fx-flake" style="left:97%; width:4px; height:4px; animation-duration:11.5s; animation-delay:-2.5s;"></span>
+</span>
+<span class="fx-layer" data-fx="yule">
+  <span class="fx-yule-bulb" style="left:3%; top:2px; --drop:2px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:0s"></span>
+  <span class="fx-yule-bulb" style="left:9.3%; top:6px; --drop:6px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:-0.9s"></span>
+  <span class="fx-yule-bulb" style="left:15.6%; top:9px; --drop:9px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:-1.8s"></span>
+  <span class="fx-yule-bulb" style="left:21.9%; top:11px; --drop:11px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:0s"></span>
+  <span class="fx-yule-bulb" style="left:28.2%; top:9px; --drop:9px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:-0.9s"></span>
+  <span class="fx-yule-bulb" style="left:34.5%; top:6px; --drop:6px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:-1.8s"></span>
+  <span class="fx-yule-bulb" style="left:40.8%; top:2px; --drop:2px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:0s"></span>
+  <span class="fx-yule-bulb" style="left:47.1%; top:5px; --drop:5px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:-0.9s"></span>
+  <span class="fx-yule-bulb" style="left:53.4%; top:9px; --drop:9px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:-1.8s"></span>
+  <span class="fx-yule-bulb" style="left:59.7%; top:11px; --drop:11px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:0s"></span>
+  <span class="fx-yule-bulb" style="left:66%; top:9px; --drop:9px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:-0.9s"></span>
+  <span class="fx-yule-bulb" style="left:72.3%; top:5px; --drop:5px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:-1.8s"></span>
+  <span class="fx-yule-bulb" style="left:78.6%; top:2px; --drop:2px; background:#d64541; box-shadow:0 0 7px 2px rgba(214,69,65,.55); animation-delay:0s"></span>
+  <span class="fx-yule-bulb" style="left:84.9%; top:6px; --drop:6px; background:#f2b544; box-shadow:0 0 7px 2px rgba(242,181,68,.55); animation-delay:-0.9s"></span>
+  <span class="fx-yule-bulb" style="left:91.2%; top:9px; --drop:9px; background:#3f9e4d; box-shadow:0 0 7px 2px rgba(63,158,77,.55); animation-delay:-1.8s"></span>
+  <span class="fx-yule-bulb" style="left:96.5%; top:4px; --drop:4px; background:#ffe9b0; box-shadow:0 0 7px 2px rgba(255,215,130,.6); animation-delay:0s"></span>
+  <span class="fx-yule-snow">
+    <span class="fx-flake" style="left:4%; width:5px; height:5px; animation-duration:9s; animation-delay:-1s;"></span>
+    <span class="fx-flake" style="left:11%; width:3px; height:3px; animation-duration:12s; animation-delay:-7s;"></span>
+    <span class="fx-flake" style="left:19%; width:6px; height:6px; animation-duration:8s; animation-delay:-4s;"></span>
+    <span class="fx-flake" style="left:27%; width:3px; height:3px; animation-duration:11s; animation-delay:-9s;"></span>
+    <span class="fx-flake" style="left:35%; width:5px; height:5px; animation-duration:10s; animation-delay:-2s;"></span>
+    <span class="fx-flake" style="left:43%; width:4px; height:4px; animation-duration:13s; animation-delay:-6s;"></span>
+    <span class="fx-flake" style="left:51%; width:6px; height:6px; animation-duration:8.5s; animation-delay:-3s;"></span>
+    <span class="fx-flake" style="left:59%; width:3px; height:3px; animation-duration:12s; animation-delay:-10s;"></span>
+    <span class="fx-flake" style="left:66%; width:5px; height:5px; animation-duration:9.5s; animation-delay:-5s;"></span>
+    <span class="fx-flake" style="left:73%; width:4px; height:4px; animation-duration:11s; animation-delay:-8s;"></span>
+  </span>
+</span>
 </span>
 <!-- ================= MASTHEAD TREATMENT · END ================= -->

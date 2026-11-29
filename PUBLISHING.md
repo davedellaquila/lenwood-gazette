@@ -670,7 +670,12 @@ edition. Layered on top, ONE effect per edition, ROTATING — never
 the same effect twice in a row. The pool: **fx-smoke** (chimney
 smoke curling up) · **fx-twinkle** (warm bulbs along the roofline
 and eave, twinkling in three phases) · **fx-leaves** (autumn leaves
-drifting down the masthead) · **fx-snow** (gentle snowfall). The
+drifting down the masthead) · **fx-snow** (gentle snowfall) ·
+**fx-yule** (the Christmas-season treatment, added Nov 28, 2026: a
+string of colored lights — red, gold, green, warm white — strung
+across the top of the masthead in two swags, twinkling in three
+phases over a gentle snowfall; pure CSS, reduced-motion holds the
+bulbs steady and stills the snow). The
 active effect is ONE class on the masthead:
 `<header class="masthead fx-smoke">` (etc.). **ROTATION FORMULA:
 N = 3 × (days since Fri Nov 27, 2026) + (Morning 0 · Midday 1 ·
@@ -681,7 +686,14 @@ Nov 30 twinkle/leaves/snow · Tue Dec 1 smoke/twinkle/leaves (the
 pattern repeats every 4 days). **Every edition build SETS the class
 from the formula — the fx class is NEVER carried forward unchanged;
 after pushing, grep the served copy's masthead class and confirm it
-matches the formula before reporting the edition.** Canonical
+matches the formula before reporting the edition. SEASON SLOT —
+CHRISTMAS 2026 (Dave's direction, Sat Nov 28, 2026): from the Sat
+Nov 28 Evening Edition through the last edition of Sun Jan 3, 2027,
+every edition sets `fx-yule` INSTEAD of the rotation formula — the
+masthead wears its Christmas lights all season. The rotation
+formula resumes with the first edition after Jan 3, 2027. During
+the slot, the served-copy check confirms the masthead class is
+fx-yule.** Canonical
 fragment: `sections/masthead-fx.html` (a
 `<style id="mast-fx-style">` block + the `.fx-vignette` SVG + the
 leaves/snow layers); install = splice the whole fragment as the
