@@ -1,0 +1,9 @@
+{
+  "section": "Featured Place",
+  "pool": "Published records of the Santa Cruz & South Bay places database (Santa Clara, Santa Cruz and San Mateo counties), in the database's list order (name, ascending) — the order readers see at places.lenwoodgazette.com",
+  "pool_size_at_launch": 137,
+  "rotation_days": 3,
+  "current": {"n": 1, "slug": "alfaro-family-vineyards", "name": "Alfaro Family Vineyards", "since": "2026-11-30"},
+  "next_change": "2026-12-03",
+  "rule": "The Morning Edition advances to the next record in list order on the first edition date >= next_change, prints that record's long description, sets since to the edition date and next_change to since + 3 days, and updates this file in the same commit. Midday and Evening carry the section unchanged. After the last record, wrap to No. 1."
+}
