@@ -1,9 +1,701 @@
 {
-  "section": "Featured Place",
-  "pool": "Published records of the Santa Cruz & South Bay places database (Santa Clara, Santa Cruz and San Mateo counties), in the database's list order (name, ascending) — the order readers see at places.lenwoodgazette.com",
-  "pool_size_at_launch": 137,
-  "rotation_days": 3,
-  "current": {"n": 1, "slug": "alfaro-family-vineyards", "name": "Alfaro Family Vineyards", "since": "2026-11-30"},
-  "next_change": "2026-12-03",
-  "rule": "The Morning Edition advances to the next record in list order on the first edition date >= next_change, prints that record's long description, sets since to the edition date and next_change to since + 3 days, and updates this file in the same commit. Midday and Evening carry the section unchanged. After the last record, wrap to No. 1."
+ "section": "Featured Place",
+ "pool": "Published records of the Santa Cruz & South Bay places database (Santa Clara, Santa Cruz and San Mateo counties) — 137 at launch",
+ "order_source": "Dave-approved rotation sequence, Mon Nov 30, 2026 (a shuffled order proposed by Astro, approved with Scopazzi's moved to No. 1 and Rhys Vineyards to No. 2). Canonical list: ~/workspace/lenwood-featured-place-order.md — the 'order' array below carries the same sequence as slugs.",
+ "rotation_days": 3,
+ "current": {
+  "n": 1,
+  "slug": "scopazzis-restaurant-and-lounge",
+  "name": "Scopazzi's Restaurant & Lounge",
+  "since": "2026-11-30"
+ },
+ "next_change": "2026-12-03",
+ "order": [
+  {
+   "slug": "scopazzis-restaurant-and-lounge",
+   "name": "Scopazzi's Restaurant & Lounge",
+   "city": "Boulder Creek"
+  },
+  {
+   "slug": "rhys-vineyards",
+   "name": "Rhys Vineyards",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "hachi-ju-hachi",
+   "name": "Hachi Ju Hachi",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "los-gatos-cafe-downtown",
+   "name": "Los Gatos Cafe Downtown",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "forbes-mill",
+   "name": "Forbes Mill",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "highway-92-half-moon-bay-to-san-mateo",
+   "name": "Highway 92 — Half Moon Bay to San Mateo",
+   "city": "Half Moon Bay"
+  },
+  {
+   "slug": "mckean-road-san-jose",
+   "name": "McKean Road — San Jose / Almaden",
+   "city": "San Jose"
+  },
+  {
+   "slug": "castro-adobe",
+   "name": "Rancho San Andrés Castro Adobe",
+   "city": "Watsonville"
+  },
+  {
+   "slug": "windy-oaks-estate",
+   "name": "Windy Oaks Estate",
+   "city": "Corralitos"
+  },
+  {
+   "slug": "mission-santa-cruz",
+   "name": "Mission Santa Cruz & Neary-Rodriguez Adobe",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "bertucellis-la-villa-delicatessen",
+   "name": "Bertucelli's La Villa Delicatessen",
+   "city": "San Jose"
+  },
+  {
+   "slug": "patchen",
+   "name": "Patchen",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "mojo-burger",
+   "name": "Mojo Burger",
+   "city": "San Jose"
+  },
+  {
+   "slug": "felton-covered-bridge",
+   "name": "Felton Covered Bridge",
+   "city": "Felton"
+  },
+  {
+   "slug": "loma-prieta-winery",
+   "name": "Loma Prieta Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "heritage-pub-and-chop-house",
+   "name": "Heritage Pub and Chop House",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "wrights-tunnel",
+   "name": "Wrights Tunnel & Wrights Station",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "mount-eden-vineyards",
+   "name": "Mount Eden Vineyards",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "manuels-mexican-restaurant",
+   "name": "Manuel's Mexican Restaurant",
+   "city": "Aptos"
+  },
+  {
+   "slug": "soquel-vineyards",
+   "name": "Soquel Vineyards",
+   "city": "Soquel"
+  },
+  {
+   "slug": "new-almaden-quicksilver-mine",
+   "name": "New Almaden Quicksilver Mine & Casa Grande",
+   "city": "San Jose"
+  },
+  {
+   "slug": "nicholson-vineyards",
+   "name": "Nicholson Vineyards",
+   "city": "Aptos"
+  },
+  {
+   "slug": "villa-del-monte-winery",
+   "name": "Villa del Monte Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "pescadero-creek-road",
+   "name": "Pescadero Creek Road — Pescadero to Alpine Road",
+   "city": "Pescadero"
+  },
+  {
+   "slug": "the-heid",
+   "name": "The Heid",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "santa-cruz-depot-park",
+   "name": "Santa Cruz Depot Park",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "storrs-winery",
+   "name": "Storrs Winery",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "stevens-creek-reservoir",
+   "name": "Stevens Creek Reservoir",
+   "city": "Cupertino"
+  },
+  {
+   "slug": "bear-creek-road-boulder-creek",
+   "name": "Bear Creek Road — Boulder Creek (Highway 9) to Skyline Boulevard",
+   "city": "Boulder Creek"
+  },
+  {
+   "slug": "hallcrest-vineyards",
+   "name": "Hallcrest Vineyards",
+   "city": "Felton"
+  },
+  {
+   "slug": "the-happy-hound",
+   "name": "The Happy Hound",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "gali-vineyards",
+   "name": "Gali Vineyards",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "giorgios-italian-food-and-pizzeria",
+   "name": "Giorgio's Italian Food & Pizzeria",
+   "city": "San Jose"
+  },
+  {
+   "slug": "wilder-ranch-state-park",
+   "name": "Wilder Ranch State Park",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "apple-jacks-inn",
+   "name": "Apple Jack's Inn",
+   "city": "La Honda"
+  },
+  {
+   "slug": "naumann-vineyards",
+   "name": "Naumann Vineyards",
+   "city": "Cupertino"
+  },
+  {
+   "slug": "paul-masson-mountain-winery",
+   "name": "Paul Masson Mountain Winery",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "ridge-vineyards",
+   "name": "Ridge Vineyards",
+   "city": "Cupertino"
+  },
+  {
+   "slug": "san-jose-electric-light-tower",
+   "name": "San Jose Electric Light Tower (Replica)",
+   "city": "San Jose"
+  },
+  {
+   "slug": "gabriella-cafe",
+   "name": "Gabriella Cafe",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "soquel-san-jose-road",
+   "name": "Soquel–San Jose Road",
+   "city": "Soquel"
+  },
+  {
+   "slug": "triton-museum-of-art",
+   "name": "Triton Museum of Art",
+   "city": "Santa Clara"
+  },
+  {
+   "slug": "house-family-vineyards",
+   "name": "House Family Vineyards",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "old-la-honda-road",
+   "name": "Old La Honda Road — Portola Valley to Highway 84",
+   "city": "Woodside"
+  },
+  {
+   "slug": "peralta-adobe-fallon-house",
+   "name": "Peralta Adobe & Fallon House",
+   "city": "San Jose"
+  },
+  {
+   "slug": "la-playita",
+   "name": "La Playita",
+   "city": "San Jose"
+  },
+  {
+   "slug": "vidovich-vineyards",
+   "name": "Vidovich Vineyards",
+   "city": "Cupertino"
+  },
+  {
+   "slug": "alpine-road-west",
+   "name": "Alpine Road (West) — Skyline Boulevard to Pescadero Creek Road",
+   "city": "La Honda"
+  },
+  {
+   "slug": "testarossa-winery",
+   "name": "Testarossa Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "highway-236-china-grade-big-basin",
+   "name": "Highway 236 & China Grade — The Big Basin Loop",
+   "city": "Boulder Creek"
+  },
+  {
+   "slug": "santa-cruz-beach-boardwalk",
+   "name": "Santa Cruz Beach Boardwalk",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "bargetto-winery",
+   "name": "Bargetto Winery",
+   "city": "Soquel"
+  },
+  {
+   "slug": "lexington-and-alma",
+   "name": "Lexington & Alma",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "bucks-of-woodside",
+   "name": "Buck's of Woodside",
+   "city": "Woodside"
+  },
+  {
+   "slug": "page-mill-road",
+   "name": "Page Mill Road — I-280 to Skyline Boulevard",
+   "city": "Los Altos Hills"
+  },
+  {
+   "slug": "old-store-at-la-honda",
+   "name": "Old Store at La Honda",
+   "city": "La Honda"
+  },
+  {
+   "slug": "highway-130-mt-hamilton-road",
+   "name": "Highway 130 — Mt. Hamilton Road",
+   "city": "San Jose"
+  },
+  {
+   "slug": "shadowbrook-restaurant",
+   "name": "Shadowbrook Restaurant",
+   "city": "Capitola"
+  },
+  {
+   "slug": "james-johnston-house",
+   "name": "James Johnston House",
+   "city": "Half Moon Bay"
+  },
+  {
+   "slug": "highway-84-la-honda-road",
+   "name": "Highway 84 (La Honda Road) — Woodside to San Gregorio",
+   "city": "La Honda"
+  },
+  {
+   "slug": "filoli",
+   "name": "Filoli",
+   "city": "Woodside"
+  },
+  {
+   "slug": "bell-tower-cafe",
+   "name": "Bell Tower Cafe",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "brookdale-lodge",
+   "name": "Brookdale Lodge",
+   "city": "Brookdale"
+  },
+  {
+   "slug": "davenport-cement-plant-and-jail",
+   "name": "Davenport Cement Plant & Old Jail",
+   "city": "Davenport"
+  },
+  {
+   "slug": "uvas-road",
+   "name": "Uvas Road — Casa Loma Road to Watsonville Road",
+   "city": "Morgan Hill"
+  },
+  {
+   "slug": "highway-9-saratoga-to-santa-cruz",
+   "name": "Highway 9 — Saratoga to Santa Cruz",
+   "city": "Boulder Creek"
+  },
+  {
+   "slug": "beauregard-vineyards",
+   "name": "Beauregard Vineyards",
+   "city": "Bonny Doon"
+  },
+  {
+   "slug": "sanchez-adobe",
+   "name": "Sánchez Adobe",
+   "city": "Pacifica"
+  },
+  {
+   "slug": "wrights-station",
+   "name": "Wrights Station Vineyard & Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "big-basin-vineyards",
+   "name": "Big Basin Vineyards",
+   "city": "Boulder Creek"
+  },
+  {
+   "slug": "pulgas-water-temple",
+   "name": "Pulgas Water Temple",
+   "city": "Redwood City"
+  },
+  {
+   "slug": "hakone-estate-and-gardens",
+   "name": "Hakone Estate & Gardens",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "campo-di-bocce-of-los-gatos",
+   "name": "Campo di Bocce of Los Gatos",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "old-almaden-winery-site",
+   "name": "Old Almaden Winery Site",
+   "city": "San Jose"
+  },
+  {
+   "slug": "chesbro-reservoir",
+   "name": "Chesbro Reservoir",
+   "city": "Morgan Hill"
+  },
+  {
+   "slug": "angelos-italian-restaurant",
+   "name": "Angelo's Italian Restaurant",
+   "city": "San Jose"
+  },
+  {
+   "slug": "mountain-charlies-cabin",
+   "name": "Mountain Charlie's Cabin Site",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "cooper-garrod-vineyards",
+   "name": "Cooper-Garrod Vineyards",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "bella-saratoga",
+   "name": "Bella Saratoga",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "kathryn-kennedy-winery",
+   "name": "Kathryn Kennedy Winery",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "henflings-tavern",
+   "name": "Henflings Tavern",
+   "city": "Ben Lomond"
+  },
+  {
+   "slug": "anderson-reservoir",
+   "name": "Anderson Reservoir",
+   "city": "Morgan Hill"
+  },
+  {
+   "slug": "skyline-boulevard-highway-35",
+   "name": "Skyline Boulevard (Highway 35) — Highway 92 to Highway 17",
+   "city": "Woodside"
+  },
+  {
+   "slug": "glenwood",
+   "name": "Glenwood",
+   "city": "Scotts Valley"
+  },
+  {
+   "slug": "la-foret",
+   "name": "La Forêt",
+   "city": "San Jose"
+  },
+  {
+   "slug": "first-congregational-church-pescadero",
+   "name": "First Congregational Church of Pescadero",
+   "city": "Pescadero"
+  },
+  {
+   "slug": "coyote-lake",
+   "name": "Coyote Lake",
+   "city": "Gilroy"
+  },
+  {
+   "slug": "shockley-semiconductor-site",
+   "name": "Shockley Semiconductor Laboratory Site",
+   "city": "Mountain View"
+  },
+  {
+   "slug": "california-theatre-san-jose",
+   "name": "California Theatre",
+   "city": "San Jose"
+  },
+  {
+   "slug": "picchetti-winery",
+   "name": "Picchetti Winery",
+   "city": "Cupertino"
+  },
+  {
+   "slug": "south-pacific-coast-railroad",
+   "name": "South Pacific Coast Railroad",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "mount-umunhum",
+   "name": "Mount Umunhum",
+   "city": "San Jose"
+  },
+  {
+   "slug": "the-mountain-house",
+   "name": "The Mountain House",
+   "city": "Woodside"
+  },
+  {
+   "slug": "quiroste-village-site",
+   "name": "Quiroste Village Site",
+   "city": "Pescadero"
+  },
+  {
+   "slug": "big-basin-redwoods-state-park",
+   "name": "Big Basin Redwoods State Park",
+   "city": "Boulder Creek"
+  },
+  {
+   "slug": "kings-mountain-road",
+   "name": "Kings Mountain Road — Woodside to Skyline",
+   "city": "Woodside"
+  },
+  {
+   "slug": "burrell-school-vineyards",
+   "name": "Burrell School Vineyards",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "bantam",
+   "name": "Bantam",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "winchester-mystery-house",
+   "name": "Winchester Mystery House",
+   "city": "San Jose"
+  },
+  {
+   "slug": "alfaro-family-vineyards",
+   "name": "Alfaro Family Vineyards",
+   "city": "Corralitos"
+  },
+  {
+   "slug": "david-bruce-winery",
+   "name": "David Bruce Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "uvas-reservoir",
+   "name": "Uvas Reservoir",
+   "city": "Morgan Hill"
+  },
+  {
+   "slug": "lick-observatory",
+   "name": "Lick Observatory",
+   "city": "San Jose"
+  },
+  {
+   "slug": "jacks-hamburgers",
+   "name": "Jack's Hamburgers",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "villa-montalvo",
+   "name": "Villa Montalvo (Montalvo Arts Center)",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "the-hero-ranch-kitchen",
+   "name": "The Hero Ranch Kitchen",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "sones-cellars",
+   "name": "Sones Cellars",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "highway-1-san-francisco-to-santa-cruz",
+   "name": "Highway 1 — San Francisco to Santa Cruz",
+   "city": "Half Moon Bay"
+  },
+  {
+   "slug": "thomas-fogarty-winery",
+   "name": "Thomas Fogarty Winery",
+   "city": "Woodside"
+  },
+  {
+   "slug": "calero-reservoir",
+   "name": "Calero Reservoir",
+   "city": "San Jose"
+  },
+  {
+   "slug": "los-gatos-creek-trail-vasona",
+   "name": "Los Gatos Creek Trail & Vasona Branch",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "holy-city",
+   "name": "Holy City",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "roaring-camp-railroads",
+   "name": "Roaring Camp & the Felton–Santa Cruz Line",
+   "city": "Felton"
+  },
+  {
+   "slug": "hp-garage",
+   "name": "HP Garage",
+   "city": "Palo Alto"
+  },
+  {
+   "slug": "hotel-de-anza",
+   "name": "Hotel De Anza",
+   "city": "San Jose"
+  },
+  {
+   "slug": "byington-vineyard-and-winery",
+   "name": "Byington Vineyard & Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "bonny-doon-vineyard",
+   "name": "Bonny Doon Vineyard",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "big-basin-burger-bar",
+   "name": "Big Basin Burger Bar",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "stage-road-san-gregorio-pescadero",
+   "name": "Stage Road — San Gregorio to Pescadero",
+   "city": "San Gregorio"
+  },
+  {
+   "slug": "alpine-inn-casa-de-tableta",
+   "name": "Casa de Tableta / Alpine Inn",
+   "city": "Portola Valley"
+  },
+  {
+   "slug": "lexington-reservoir",
+   "name": "Lexington Reservoir",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "muns-vineyard",
+   "name": "Muns Vineyard",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "steve-jobs-house",
+   "name": "Steve Jobs House & Apple Garage",
+   "city": "Los Altos"
+  },
+  {
+   "slug": "villa-de-branciforte",
+   "name": "Villa de Branciforte Site",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "mission-santa-clara-de-asis",
+   "name": "Mission Santa Clara de Asís",
+   "city": "Santa Clara"
+  },
+  {
+   "slug": "tunitas-creek-road",
+   "name": "Tunitas Creek Road — Highway 1 to Skyline",
+   "city": "Half Moon Bay"
+  },
+  {
+   "slug": "regale-winery",
+   "name": "Regale Winery",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "wine-cellar-restaurant",
+   "name": "Wine Cellar Restaurant",
+   "city": "Los Gatos"
+  },
+  {
+   "slug": "alices-restaurant",
+   "name": "Alice's Restaurant",
+   "city": "Woodside"
+  },
+  {
+   "slug": "woodside-store",
+   "name": "Woodside Store (Tripp Store)",
+   "city": "Woodside"
+  },
+  {
+   "slug": "oswald",
+   "name": "Oswald",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "santa-cruz-mountain-vineyard",
+   "name": "Santa Cruz Mountain Vineyard",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "fall-creek-lime-kilns",
+   "name": "Fall Creek Lime Kilns (I.X.L.)",
+   "city": "Felton"
+  },
+  {
+   "slug": "pigeon-point-light-station",
+   "name": "Pigeon Point Light Station",
+   "city": "Pescadero"
+  },
+  {
+   "slug": "cowell-lime-works",
+   "name": "Cowell Lime Works Historic District",
+   "city": "Santa Cruz"
+  },
+  {
+   "slug": "savannah-chanelle-vineyards",
+   "name": "Savannah-Chanelle Vineyards",
+   "city": "Saratoga"
+  },
+  {
+   "slug": "humble-sea-tavern",
+   "name": "Humble Sea Tavern",
+   "city": "Felton"
+  }
+ ],
+ "rule": "The Morning Edition advances to the next entry in 'order' on the first edition date >= next_change, prints that record's long description, sets since to the edition date and next_change to since + 3 days, and updates this file in the same commit. Midday and Evening carry the section unchanged. After No. 137, wrap to No. 1."
 }
