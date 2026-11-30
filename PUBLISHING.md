@@ -41,33 +41,43 @@
    way a named venue gets watched rather than swept occasionally. Shows
    there run in the events sections, town-named Santa Cruz, credited to
    the venue's own calendar.
-   **The wineries get a standing section of their own (Dave's direction,
-   Nov 25, 2026):** 🍇 Santa Cruz Mountains Wineries (`#scm-wineries`, MAIN
-   column after Car Shows) — a directory built from the places database's
-   Santa Cruz Mountains winery records (33 at launch: Ridge, Mount Eden,
-   Thomas Fogarty, Testarossa, Rhys, Cooper-Garrod, Kathryn Kennedy, Bonny
-   Doon and 25 more), grouped by slope (the ridge above the valley —
-   Cupertino/Saratoga/Los Gatos · Skyline · the Santa Cruz side). DB-fed:
-   each Morning Edition rebuilds it from the places feed (locations,
-   category=winery, published, in the Santa Clara / San Mateo / Santa Cruz
-   county set — the AVA set Events Buddy maintains); each winery's name
-   links its own detail card in the **Santa Cruz & South Bay Places
-   database** (`https://places.lenwoodgazette.com/#/place/<slug>`) and
-   the section's foot line credits that database ("From the Santa Cruz
-   & South Bay places database →", linking https://places.lenwoodgazette.com/).
-   These are SOUTHERN records — never credit or link the Gold Country
-   places database in this paper (Dave's correction, Nov 25, 2026, after
-   the section first ran with the Gold Country credit). Midday/Evening carry it
-   forward. Dated winery events still run in the events sections via the
-   winery desk — the section is the standing directory, not a second
-   events listing.
+   **🏞️ Featured Place (Dave's ruling, Mon Nov 30, 2026 — REPLACES the
+   🍇 Santa Cruz Mountains Wineries directory, which ran Nov 25–30, 2026):**
+   `#featured-place`, MAIN column after Car Shows, immediately before
+   Landmark of the Day. ONE place at a time from the **Santa Cruz & South
+   Bay Places database** — the pool is every published record in the Santa
+   Clara / San Mateo / Santa Cruz county set (137 at launch), taken in the
+   database's LIST ORDER (name, ascending — the order readers see at
+   places.lenwoodgazette.com), one at a time, IN SEQUENCE — never a random
+   draw (that is Landmark of the Day's method, a separate feature; do not
+   merge the two). **Rotation: every THREE days.** The section prints the
+   record's **long description** verbatim as its content (the full
+   treatment, not the short card text), headed by the place's name and
+   town, with a photo figure ONLY when the record carries a real photo
+   (with its credit), its detail-card link
+   (`https://places.lenwoodgazette.com/#/place/<slug>`), an Apple Maps
+   link where the record carries coordinates, the record's own website
+   where it has one, and the database credit foot line ("From the Santa
+   Cruz & South Bay places database →"). Rotation state lives in the
+   paper repo's `featured-place.json` (current n/slug/since +
+   next_change): **the Morning Edition advances** to the next record in
+   list order on the first edition date ≥ next_change, sets since to the
+   edition date and next_change to since + 3 days, and updates the JSON
+   in the same commit; Midday/Evening carry the section unchanged. The
+   kicker prints "No. <n> of <pool size> · Featured <start> – <end>".
+   First run: No. 1 Alfaro Family Vineyards (Corralitos), Mon Nov 30 –
+   Wed Dec 2, 2026; first changeover Thu Dec 3, 2026 (No. 2, Alice's
+   Restaurant). After the last record, wrap to No. 1. These are SOUTHERN
+   records — never credit or link the Gold Country places database in
+   this paper. Dated winery events still run in the events sections via
+   the winery desk; only the standing directory retired.
 **FRONT-PAGE LAYOUT INVARIANTS (desk fix, Thu Nov 26, 2026 — never rebuild these away): (1) the base stylesheet carries `img{max-width:100%;height:auto}` — Lenwood shipped without it until today, so any unconstrained photo rendered at natural width; (2) the body grid's tracks are `minmax(0,1fr)` single-column and `minmax(0,2fr) minmax(0,1fr)` at ≥760px — the bare `1fr`/`2fr 1fr` forms let a wide item's min-content blow the tracks out (a 1200px photo in MAIN forced the main track to 1200px and squeezed the rail to ~146px on the live page, Nov 26, 2026; the Fiddletown paper's grid has used the minmax(0,…) forms all along). Any rebuild or restyle keeps both rules verbatim; a new section with a wide photo is exactly the case they protect. (3) PHONE STICKY TRAP (desk fix, Thu Nov 26, 2026): at ≤640px BOTH bars are static by design — but the base block's `#toc{position:static}` silently LOST on source order to the ticker block's later `#toc{position:sticky}` (same specificity), so the strip stuck alone at the topbar's height over the article on phones (Dave's screenshot). The winning twin — `@media (max-width:640px){#toc{position:static}}` — lives in the TICKER style block immediately after the sticky rule, with its comment; never move it earlier or remove it. Anchor landings: `[id]` scroll-margin-top is 112px desktop, 144px in the 641–900px band (the topbar wraps to ~85px there; combined bars ~129px), 12px on phone where nothing sticks.**
 
    **📍 Landmark of the Day (Dave's commission, Nov 26, 2026 — the name is
    his pick):** a standing daily feature in MAIN immediately after
-   `#scm-wineries`, before The Community Wire: `<h2>📍 Landmark of the
+   `#featured-place`, before The Community Wire: `<h2>📍 Landmark of the
    Day</h2>` + `<div class="item" id="landmark-of-the-day">`, with its
-   ticker item beside the SCM one. ONE place a day from the Santa Cruz &
+   ticker item beside the Featured Place one. ONE place a day from the Santa Cruz &
    South Bay places database — the pool is every published record in the
    Santa Clara / San Mateo / Santa Cruz county region set (63 at launch:
    33 wineries + 30 food, Alice's Restaurant among them; the pool grows
@@ -350,7 +360,7 @@ room to spare, and the steps stay ~8–10 points apart (extended, not stretched)
 reader in localStorage under 'lg-font-size'. (Same control and same rebase on the
 sister paper; her storage key is 'fg-font-size'.)
 
-**Text-size MECHANISM (Dave, Sat Nov 28, 2026 — supersedes the zoom mechanism in the **FEATURE-BLOCK PINS (Dave's refinement, Sat Nov 28, 2026): the control scales only flowing prose — composed panels, data tables, directory listings and boxed feature cards keep their designed size. The Lead (with its forecast panel and top summary) sits outside the scaling container and never scales. Lenwood pins in the fsctl block: `#hill-roads`, `#scm-wineries`, `#landmark-of-the-day` at 16px (Fiddletown pins its passes table + pass-cams panel the same way). Article/story/wire prose and rail prose scale; headlines never do.** **RANGE REDUCED (Dave, Sat Nov 28, 2026, 08:03 PT): now that only body text scales, the old range was too wide — the ladder is redistributed evenly across 16 → 44px (16 / 20.7 / 25.3 / 30 / 34.7 / 39.3 / 44); the new maximum (44px) is about the old step 4–5 (39.2–48.8px), the minimum is unchanged. This supersedes the Nov 27 widen-the-steps direction. The marked elements' ladders scale by the same ratios (weatherbug tops at 37.1px, card titles at 46.8px, card venue/descriptions at 41.2px). Applied to both papers' fsctl blocks (all Lenwood standing pages included).**
+**Text-size MECHANISM (Dave, Sat Nov 28, 2026 — supersedes the zoom mechanism in the **FEATURE-BLOCK PINS (Dave's refinement, Sat Nov 28, 2026): the control scales only flowing prose — composed panels, data tables, directory listings and boxed feature cards keep their designed size. The Lead (with its forecast panel and top summary) sits outside the scaling container and never scales. Lenwood pins in the fsctl block: `#hill-roads`, `#featured-place`, `#landmark-of-the-day` at 16px (Fiddletown pins its passes table + pass-cams panel the same way). Article/story/wire prose and rail prose scale; headlines never do.** **RANGE REDUCED (Dave, Sat Nov 28, 2026, 08:03 PT): now that only body text scales, the old range was too wide — the ladder is redistributed evenly across 16 → 44px (16 / 20.7 / 25.3 / 30 / 34.7 / 39.3 / 44); the new maximum (44px) is about the old step 4–5 (39.2–48.8px), the minimum is unchanged. This supersedes the Nov 27 widen-the-steps direction. The marked elements' ladders scale by the same ratios (weatherbug tops at 37.1px, card titles at 46.8px, card venue/descriptions at 41.2px). Applied to both papers' fsctl blocks (all Lenwood standing pages included).**
 passage above):** the control scales BODY COPY ONLY. The fs levels set `font-size` on
 the page's content container (`:is(.grid,.footer)` on the front page, `main` on the
 standing pages, the entries `ul` on the archive) at 16/20/24.8/31.2/39.2/48.8/60.8px;
