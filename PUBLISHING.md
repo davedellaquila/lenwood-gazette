@@ -46,11 +46,15 @@
    `#featured-place`, MAIN column after Car Shows, immediately before
    Landmark of the Day. ONE place at a time from the **Santa Cruz & South
    Bay Places database** — the pool is every published record in the Santa
-   Clara / San Mateo / Santa Cruz county set (137 at launch), taken in the
-   database's LIST ORDER (name, ascending — the order readers see at
-   places.lenwoodgazette.com), one at a time, IN SEQUENCE — never a random
-   draw (that is Landmark of the Day's method, a separate feature; do not
-   merge the two). **Rotation: every THREE days.** The section prints the
+   Clara / San Mateo / Santa Cruz county set (137 at launch), featured one
+   at a time IN THE APPROVED ROTATION SEQUENCE (Dave, Mon Nov 30, 2026:
+   a shuffled order he approved with one change — Scopazzi's Restaurant
+   & Lounge moved to No. 1, Rhys Vineyards to No. 2, the rest as
+   presented; canonical list at ~/workspace/lenwood-featured-place-order.md,
+   and the sequence is carried as slugs in `featured-place.json`). This is
+   a fixed sequence, not a fresh random draw each cycle (Landmark of the
+   Day's daily shuffled draw is a separate feature; do not merge the two).
+   **Rotation: every THREE days.** The section prints the
    record's **long description** verbatim as its content (the full
    treatment, not the short card text), headed by the place's name and
    town, with a photo figure ONLY when the record carries a real photo
@@ -60,14 +64,17 @@
    where it has one, and the database credit foot line ("From the Santa
    Cruz & South Bay places database →"). Rotation state lives in the
    paper repo's `featured-place.json` (current n/slug/since +
-   next_change): **the Morning Edition advances** to the next record in
-   list order on the first edition date ≥ next_change, sets since to the
+   next_change): **the Morning Edition advances** to the next entry in
+   the approved sequence on the first edition date ≥ next_change, sets since to the
    edition date and next_change to since + 3 days, and updates the JSON
    in the same commit; Midday/Evening carry the section unchanged. The
    kicker prints "No. <n> of <pool size> · Featured <start> – <end>".
-   First run: No. 1 Alfaro Family Vineyards (Corralitos), Mon Nov 30 –
-   Wed Dec 2, 2026; first changeover Thu Dec 3, 2026 (No. 2, Alice's
-   Restaurant). After the last record, wrap to No. 1. These are SOUTHERN
+   First run: No. 1 Scopazzi's Restaurant & Lounge (Boulder Creek), Mon
+   Nov 30 – Wed Dec 2, 2026; first changeover Thu Dec 3, 2026 (No. 2,
+   Rhys Vineyards). (An Alfaro Family Vineyards item briefly stood as
+   No. 1 on the morning of Nov 30 under the superseded list-order
+   instruction; Alfaro is No. 100 in the approved sequence and gets its
+   full run there.) After No. 137, wrap to No. 1. These are SOUTHERN
    records — never credit or link the Gold Country places database in
    this paper. Dated winery events still run in the events sections via
    the winery desk; only the standing directory retired.
