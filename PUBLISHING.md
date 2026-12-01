@@ -698,49 +698,41 @@ Mountains between them). Lenwood only; Fiddletown's masthead is
 unchanged.
 
 **Standing element — masthead treatment, the rotating effects (Dave's
-direction, Nov 25, 2026; installs in the Fri Nov 27, 2026 Morning
-edition):** the masthead carries the same doghouse treatment as the
-Fiddletown Gazette. The CONSTANT is the doghouse: the beagle atop
-his doghouse at the masthead's bottom-left, his two windows (a round
-gable window, a mullioned front window) glowing warm amber in EVERY
-edition. Layered on top, ONE effect per edition, ROTATING — never
-the same effect twice in a row. The pool: **fx-smoke** (chimney
-smoke curling up) · **fx-twinkle** (warm bulbs along the roofline
-and eave, twinkling in three phases) · **fx-leaves** (autumn leaves
-drifting down the masthead) · **fx-snow** (gentle snowfall) ·
+direction, Nov 25, 2026; REVISED Tue Dec 1, 2026):** the masthead
+carries masthead-wide weather effects, ONE per edition, ROTATING —
+never the same effect twice in a row. **The beagle-and-doghouse
+vignette that anchored the original treatment was REMOVED Tue
+Dec 1, 2026 at Dave's direction (the Fiddletown desk removed its
+own the same day). Retired with the vignette: fx-smoke (chimney
+smoke), fx-twinkle (the roofline bulbs), the warm window glow, and
+the desktop side padding that made room for the doghouse — do NOT
+re-add any of them.** The surviving pool: **fx-leaves** (autumn
+leaves drifting down the masthead) · **fx-snow** (gentle snowfall) ·
 **fx-yule** (the Christmas-season treatment, added Nov 28, 2026: a
 string of colored lights — red, gold, green, warm white — strung
-across the top of the masthead in two swags, twinkling in three
-phases over a gentle snowfall; pure CSS, reduced-motion holds the
-bulbs steady and stills the snow). The
-active effect is ONE class on the masthead:
-`<header class="masthead fx-smoke">` (etc.). **ROTATION FORMULA:
-N = 3 × (days since Fri Nov 27, 2026) + (Morning 0 · Midday 1 ·
-Evening 2); N mod 4 → 0 fx-smoke · 1 fx-twinkle · 2 fx-leaves ·
-3 fx-snow.** First cycles: Fri Nov 27 smoke/twinkle/leaves · Sat
-Nov 28 snow/smoke/twinkle · Sun Nov 29 leaves/snow/smoke · Mon
-Nov 30 twinkle/leaves/snow · Tue Dec 1 smoke/twinkle/leaves (the
-pattern repeats every 4 days). **Every edition build SETS the class
-from the formula — the fx class is NEVER carried forward unchanged;
-after pushing, grep the served copy's masthead class and confirm it
-matches the formula before reporting the edition. SEASON SLOT —
-CHRISTMAS 2026 (Dave's direction, Sat Nov 28, 2026): from the Sat
-Nov 28 Evening Edition through the last edition of Sun Jan 3, 2027,
-every edition sets `fx-yule` INSTEAD of the rotation formula — the
-masthead wears its Christmas lights all season. The rotation
-formula resumes with the first edition after Jan 3, 2027. During
-the slot, the served-copy check confirms the masthead class is
-fx-yule.** Canonical
-fragment: `sections/masthead-fx.html` (a
-`<style id="mast-fx-style">` block + the `.fx-vignette` SVG + the
-leaves/snow layers); install = splice the whole fragment as the
-FIRST child of `<header class="masthead">` AND set that edition's
-fx class on the header. Every edition preserves the FRAGMENT
-verbatim; only the class changes. Reduced-motion readers: smoke
-shows one still wisp, bulbs and window glow hold steady, leaves and
-snow do not fall. Desk-verified before staging (Nov 25, 2026): all
-four effects rendered; layer gating exact in Chromium; tag balance
-clean on the spliced page.
+across the top of the masthead, twinkling in three phases over a
+gentle snowfall; pure CSS, reduced-motion holds the bulbs steady
+and stills the snow). The active effect is ONE class on the
+masthead: `<header class="masthead fx-leaves">` (etc.). **ROTATION
+FORMULA: N = 3 × (days since Fri Nov 27, 2026) + (Morning 0 ·
+Midday 1 · Evening 2); N mod 2 → 0 fx-leaves · 1 fx-snow.** **Every
+edition build SETS the class from the formula — the fx class is
+NEVER carried forward unchanged; after pushing, grep the served
+copy's masthead class and confirm it matches the formula before
+reporting the edition. SEASON SLOT — CHRISTMAS 2026 (Dave's
+direction, Sat Nov 28, 2026): from the Sat Nov 28 Evening Edition
+through the last edition of Sun Jan 3, 2027, every edition sets
+`fx-yule` INSTEAD of the rotation formula — the masthead wears its
+Christmas lights all season. The rotation formula resumes with the
+first edition after Jan 3, 2027. During the slot, the served-copy
+check confirms the masthead class is fx-yule.** Canonical fragment:
+`sections/masthead-fx.html` (a `<style id="mast-fx-style">` block +
+the leaves/snow/yule span layers — no SVG since Dec 1, 2026);
+install = splice the whole fragment as the FIRST child of
+`<header class="masthead">` AND set that edition's fx class on the
+header. Every edition preserves the FRAGMENT verbatim; only the
+class changes. Reduced-motion readers: the yule bulbs hold steady
+and the snow stills; leaves and snow do not fall.
 
 **Standing element — masthead section menu (added Nov 22, 2026, Dave's
 direction; mirrors the Fiddletown Gazette's brand menu):** the paper's
