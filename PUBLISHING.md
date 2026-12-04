@@ -303,8 +303,9 @@ form a gallery: ‹ › buttons and a position count (n / N) appear when the
 block holds more than one photo, and the arrow keys step through it. A photo
 carrying a `data-stream` attribute (the Hill & Mountain Roads Caltrans
 cameras) offers a ▶ Watch live pill centered on the photo: the stream plays
-in the stage — native HLS where the browser supports it (Safari/iOS),
-hls.js from CDN otherwise — and any failure falls back to the still with a
+in the stage — hls.js from CDN where MSE is available (most desktop
+browsers), native HLS where it isn't (iPhone/iPad Safari) — and any
+failure falls back to the still with a
 note in the caption; stepping or closing stops the stream. (The pattern
 mirrors the Fiddletown paper's pass cameras, whose YouTube-live stills play
 in their viewer the same way.) Photos

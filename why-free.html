@@ -242,7 +242,7 @@ else{el.classList.remove('on');el.style.transform='translate(-50%,-70px)';}});})
 </script>
 <!-- PTR:END -->
 
-<!-- LBX:BEGIN — full-screen photo viewer (standing element, added Nov 1, 2026 at Dave's direction; FILL-THE-VIEWER revision Dec 4, 2026, Dave's rule: a clicked photo FILLS the viewer — the stage takes the whole screen and the photo scales up or down to the largest size that fits, aspect preserved, never a small centered thumbnail. Photos sharing one block/article form a gallery: ‹ › buttons + a position count appear when the block holds more than one photo, arrow keys step too. LIVE VIDEO (Dec 4, 2026): a photo carrying a data-stream attribute (the Hill & Mountain Roads Caltrans cameras) offers a ▶ Watch live pill in the viewer — the stream plays in the stage (native HLS where the browser supports it, hls.js otherwise), and any failure falls back to the still; the pattern mirrors the Fiddletown paper's pass cameras. Photos wrapped in a link keep their link (archive thumbnails open their edition). Exits: the 56px ✕ top right, a tap on the backdrop (including the letterbox around the photo), or Esc. Edition rebuilds must preserve this block verbatim, markup AND script together) -->
+<!-- LBX:BEGIN — full-screen photo viewer (standing element, added Nov 1, 2026 at Dave's direction; FILL-THE-VIEWER revision Dec 4, 2026, Dave's rule: a clicked photo FILLS the viewer — the stage takes the whole screen and the photo scales up or down to the largest size that fits, aspect preserved, never a small centered thumbnail. Photos sharing one block/article form a gallery: ‹ › buttons + a position count appear when the block holds more than one photo, arrow keys step too. LIVE VIDEO (Dec 4, 2026): a photo carrying a data-stream attribute (the Hill & Mountain Roads Caltrans cameras) offers a ▶ Watch live pill in the viewer — the stream plays in the stage (hls.js where MSE is available, native HLS where it isn’t — iPhone/iPad Safari), and any failure falls back to the still; the pattern mirrors the Fiddletown paper's pass cameras. Photos wrapped in a link keep their link (archive thumbnails open their edition). Exits: the 56px ✕ top right, a tap on the backdrop (including the letterbox around the photo), or Esc. Edition rebuilds must preserve this block verbatim, markup AND script together) -->
 <style>
 body img{cursor:zoom-in}
 #lbx{position:fixed;inset:0;z-index:400;background:rgba(3,8,11,.96);display:flex;flex-direction:column;padding:10px;box-sizing:border-box}
@@ -275,20 +275,21 @@ body img{cursor:zoom-in}
 <script>
 (function(){
 var lbx=document.getElementById('lbx'),im=document.getElementById('lbxImg'),vid=document.getElementById('lbxVid'),play=document.getElementById('lbxPlay'),cap=document.getElementById('lbxCap'),btn=document.getElementById('lbxClose'),pv=document.getElementById('lbxPrev'),nx=document.getElementById('lbxNext'),ct=document.getElementById('lbxCount'),stage=document.getElementById('lbxStage');
-var group=[],idx=0,curStream=null,hls=null,hlsLoading=false;
+var group=[],idx=0,curStream=null,hls=null,hlsLoading=false,usingHls=false;
 function captionFor(p){var f=p.closest?p.closest('figure'):null;if(f){var fc=f.querySelector('figcaption');if(fc&&fc.textContent.trim())return fc.textContent.trim();}return p.alt||'';}
 function drawnRect(){var r=im.getBoundingClientRect(),nw=im.naturalWidth,nh=im.naturalHeight;if(!nw||!nh)return null;var sc=Math.min(r.width/nw,r.height/nh),w=nw*sc,h=nh*sc;return {x:r.left+(r.width-w)/2,y:r.top+(r.height-h)/2,w:w,h:h};}
 function positionPlay(){if(!curStream||vid.classList.contains('on')||lbx.hidden){play.style.display='none';return;}var d=drawnRect();if(!d){play.style.display='none';return;}play.style.left=(d.x+d.w/2)+'px';play.style.top=(d.y+d.h/2)+'px';play.style.display='block';}
-function stopVid(){try{vid.pause();}catch(e){}if(hls){try{hls.destroy();}catch(e){}hls=null;}vid.removeAttribute('src');try{vid.load();}catch(e){}vid.classList.remove('on');im.style.display='';}
+function stopVid(){usingHls=false;try{vid.pause();}catch(e){}if(hls){try{hls.destroy();}catch(e){}hls=null;}vid.removeAttribute('src');try{vid.load();}catch(e){}vid.classList.remove('on');im.style.display='';}
 function vidFail(){stopVid();curStream=null;play.style.display='none';cap.textContent='Live video couldn\u2019t play on this device \u2014 showing the still instead.';}
+function attachNative(){if(vid.canPlayType('application/vnd.apple.mpegurl')){vid.src=curStream;var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){vidFail();});}else vidFail();}
+function attachHls(){if(window.Hls&&Hls.isSupported()){usingHls=true;hls=new Hls();hls.loadSource(curStream);hls.attachMedia(vid);hls.on(Hls.Events.ERROR,function(ev,data){if(data&&data.fatal)vidFail();});vid.play().catch(function(){});}else attachNative();}
 function startVid(){
   if(!curStream)return;
   play.style.display='none';im.style.display='none';vid.classList.add('on');
-  if(vid.canPlayType('application/vnd.apple.mpegurl')){vid.src=curStream;vid.play().catch(function(){});return;}
-  function attach(){if(window.Hls&&Hls.isSupported()){hls=new Hls();hls.loadSource(curStream);hls.attachMedia(vid);hls.on(Hls.Events.ERROR,function(ev,data){if(data&&data.fatal)vidFail();});vid.play().catch(function(){});}else vidFail();}
-  if(window.Hls){attach();return;}
+  if(!window.MediaSource){attachNative();return;}
+  if(window.Hls){attachHls();return;}
   if(hlsLoading)return;hlsLoading=true;
-  var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1';sc.onload=attach;sc.onerror=vidFail;document.head.appendChild(sc);
+  var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1';sc.onload=attachHls;sc.onerror=function(){attachNative();};document.head.appendChild(sc);
 }
 function show(){stopVid();var p=group[idx];curStream=p.getAttribute('data-stream');play.style.display='none';im.src=p.currentSrc||p.src;im.alt=p.alt||'';cap.textContent=captionFor(p);ct.textContent=(idx+1)+' / '+group.length;lbx.classList.toggle('multi',group.length>1);if(im.complete&&im.naturalWidth)positionPlay();}
 function open(pic){
@@ -303,7 +304,7 @@ function close(){stopVid();play.style.display='none';lbx.hidden=true;im.removeAt
 function step(d){if(group.length<2)return;idx=(idx+d+group.length)%group.length;show();}
 im.addEventListener('load',positionPlay);
 window.addEventListener('resize',function(){if(!lbx.hidden)positionPlay();});
-vid.addEventListener('error',function(){if(vid.classList.contains('on'))vidFail();});
+vid.addEventListener('error',function(){if(vid.classList.contains('on')&&!usingHls)vidFail();});
 play.addEventListener('click',function(e){e.stopPropagation();startVid();});
 pv.addEventListener('click',function(e){e.stopPropagation();step(-1);});
 nx.addEventListener('click',function(e){e.stopPropagation();step(1);});
