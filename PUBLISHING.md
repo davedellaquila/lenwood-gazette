@@ -291,13 +291,23 @@ link tags on index.html and archive.html are standing elements: every edition
 rebuild preserves them (and new snapshots inherit them from the front page).
 
 
-**Standing element — photo viewer (added Nov 1, 2026, at Dave's direction):** the
-front page and archive carry an `LBX:BEGIN … LBX:END` block before `</body>` — a
-full-screen photo viewer: tapping any photo opens it fit-to-screen on a dark backdrop;
-the way out is a 56px ✕ button (top right, unmissable), a tap on the backdrop, or Esc.
-Markup and script travel together in the one block (a sibling page once shipped viewer
-markup after its scripts and taps silently did nothing — never split this block).
-Every edition rebuild must PRESERVE it verbatim.
+**Standing element — photo viewer (added Nov 1, 2026, at Dave's direction;
+FILL-THE-VIEWER revision Dec 4, 2026, Dave's rule):** every page of the paper
+carries an `LBX:BEGIN … LBX:END` block before `</body>` — a full-screen photo
+viewer: tapping any photo opens it on a dark backdrop with the photo FILLING
+the viewer — the stage takes the whole screen and the photo scales up or down
+to the largest size that fits, aspect preserved, never a small centered
+thumbnail (Dave's Dec 4, 2026 instruction, restating his Nov 3, 2026
+fleet-wide newspaper lightbox standard). Photos sharing one block/article
+form a gallery: ‹ › buttons and a position count (n / N) appear when the
+block holds more than one photo, and the arrow keys step through it. Photos
+wrapped in a link keep their link (archive thumbnails open their edition —
+they are navigation, not article photos). The way out is a 56px ✕ button
+(top right, unmissable), a tap on the backdrop (the letterbox around the
+photo counts), or Esc. Markup and script travel together in the one block
+(a sibling page once shipped viewer markup after its scripts and taps
+silently did nothing — never split this block). Every edition rebuild must
+PRESERVE it verbatim.
 
 
 **Section removals — batch 2 (Dave's direction, Tue Nov 24, 2026):** the standalone lower **Weather** section (`#weather`, which ran below the Community Wire here) is REMOVED from this paper too — weather lives in the forecast panel up top and the Safety Wire; the 🌦️ Weather Events section up top is a different section and STAYS. **What We're Listening To** has never run in the Lenwood Gazette — nothing to remove, and do not add it (removed fleet-wide the same day; Fiddletown's Listening Archive page stands as an archive).
