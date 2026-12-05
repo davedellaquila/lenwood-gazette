@@ -197,6 +197,12 @@
    date/day/terms against the ORGANIZER's current page when one exists — calendar
    aggregators go stale (the Nov 1 Cars & Croissants correction: the organizer's 2026
    season runs Sundays, not the fourth-Saturday pattern the blogs still repeat).
+   **PHONE NUMBER RULE (Dave, restated Dec 5, 2026 — applies everywhere in the
+   paper, front page and standing pages alike): every phone number shown to
+   readers is a tap-to-call link** — `<a href="tel:+1NNNNNNNNNN">(NNN) NNN-NNNN</a>`,
+   display text unchanged. A number printed as plain text is a defect. (Dec 5,
+   2026 audit: the front page carried no phone numbers that day; the one plain
+   number on the site — (408) 647-2136 on tables.html — was wrapped the same day.)
 10. **Star Chart (standing feature, added Oct 31, 2026 at Dave's direction):** tonight's
    sky over San Jose & the valley — an evening star chart, moon phase, which planets
    are up, and notable events (meteor showers, bright passes, eclipses when they
