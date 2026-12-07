@@ -176,16 +176,23 @@
    Midday/Evening whenever the event picture changes.
 9. **Car Shows (standing section, added Nov 1, 2026 at Dave's direction):** the paper
    carries a 🏁 Car Shows section (`#car-shows`, main column after The Week Ahead)
-   listing Bay Area car shows — **South Bay first** (San Jose, Willow Glen, Morgan Hill,
-   Los Gatos, Santa Clara, Gilroy, the Peninsula), **North Bay included** (Marin, Sonoma,
-   Napa), and a rare "worth the drive" exception for a major show just outside (e.g.
-   Goodguys at Pleasanton). One-off shows AND recurring meets (cars & coffee, cruise-ins)
+   listing Bay Area car shows — the South Bay (San Jose, Willow Glen, Morgan Hill,
+   Los Gatos, Santa Clara, Gilroy, the Peninsula), the **North Bay included** (Marin,
+   Sonoma, Napa), and a rare "worth the drive" exception for a major show just outside
+   (e.g. Goodguys at Pleasanton). **ORDER (Dave's direction, Mon Dec 7, 2026 — the
+   section now follows his Nov 26 standing rule that events list in date order
+   everywhere): the shows print strictly by DATE, soonest first, then by START TIME
+   within a day; an entry with no start time sorts at the END of its day; the
+   Alice's Restaurant watch note stays LAST. The old editorial order ("South Bay
+   first · This weekend first") is RETIRED — never rebuild it. The section deck
+   line reads "In date order · One-off shows and recurring meets alike."** One-off shows AND recurring meets (cars & coffee, cruise-ins)
    both count. The car-show desk sweeps the public calendars every edition
    (CarCruiseFinder, NorCal Car Culture, club calendars like the Redwood Empire Early
    Ford V8 Club, Goodguys, Eventbrite public listings), verifies date/time/place
    against the listing, and writes items in our own words with the source credited.
-   Each Morning Edition rebuilds the section (this weekend first, then the next two
-   weeks); Midday/Evening carry it forward unless a listing changes. Public events
+   Each Morning Edition rebuilds the section (the coming weeks' shows, in the
+   date order above); Midday/Evening carry it forward unless a listing changes —
+   and any change they make keeps the date order. Public events
    only, same privacy gate. **Alice's Restaurant (Woodside, SR-84 × Skyline Blvd)
    is a standing watch for this desk** — its weekend car-and-bike gatherings are
    in scope whenever they are publicly posted (Dave, Nov 25, 2026).
@@ -450,8 +457,9 @@ p:not(.meta)` ladders from their 13.5px / 16px designed sizes).**
   UNMARKED so far (no ruling; leave them as they are until marked).
   Lenwood application: prose intros inside the scaled containers move
   with the control as section prose. Our one standfirst DECK line in an
-  unpinned section — the Car Shows deck ("South Bay first · This weekend
-  first · …"), a .meta-styled sentence under the section headline —
+  unpinned section — the Car Shows deck ("In date order · One-off shows
+  and recurring meets alike"), a .meta-styled sentence under the section
+  headline —
   counts as prose under this mark: it carries class `deck` and scales
   from its 12px designed size on its own ladder in the fsctl-style
   block. Rebuilds keep the `deck` class on that line (and add it to any
