@@ -644,6 +644,20 @@ Music Buddy's homepage carried the Nov 28 (Bill Evans Trio — *Moon
 Beams*) and Nov 29 (Stick Figure — *World on Fire*) picks on time;
 the source was never the problem — the lift step was skipped and no
 check compared the printed date to the edition date.**
+- **🎄 What We're Listening To (seasonal, Dave's direction via the Fiddletown
+desk, Sun Dec 6, 2026 — mirrors the sister paper in step with the Album):**
+a sidebar card `id="listening-to"` directly after the Album of the Day card,
+headed `🎄 What We're Listening To` with a `<span class="gz-new">NEW</span>`
+badge. Copy: "One playlist is doing the season's work around here:
+[Dave's Christmas Essentials](https://music.apple.com/us/playlist/daves-christmas-essentials/pl.u-aZWaDIzo43b)
+— the editor's own Christmas rotation on Apple Music, playing from now
+through Christmas Day. Put it on while the tree goes up." + meta line "A
+standing seasonal listen, today through Christmas Day." **Run: Sun Dec 6
+through Christmas Day, every edition, carried forward unchanged. The NEW
+badge stays through Thu Dec 10 and comes off in the Fri Dec 11 Morning
+build (the standing four-day rule). The whole card retires in the Sat
+Dec 26 Morning build.** The playlist is Dave's own Apple Music playlist —
+the link is his to share; no other reader data is involved.
 Coordination CONFIRMED
 with Music Buddy (Nov 22, 2026): the homepage AOTD block is word-for-word
 the email's pick (the email adds only framing), and Music Buddy's
