@@ -71,7 +71,7 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
 @media (max-width:640px){
 .topbar{flex-wrap:wrap;gap:6px 10px;padding:8px 2px}
 .topbar{position:static}
-#toc{position:static}
+#toc{position:sticky;top:0}
 .topbar>span{font-size:14px;white-space:nowrap}
 .topbar nav{order:3;flex:1 1 100%;margin-left:0;gap:16px;font-size:13px;flex-wrap:wrap;justify-content:space-between}
 .topbar .fsctl{order:2}.topbar .tb-readers{order:2}
@@ -85,8 +85,8 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
    section list slides horizontally (drag with mouse, swipe on touch). The builder script at the end
    of the page generates the items live from the page's own <h2>s; static items are a no-JS fallback. */
 #toc{position:sticky;top:52px;z-index:55;display:flex;align-items:center;gap:10px;background:var(--bg);border-top:3px double var(--ink);border-bottom:1px solid var(--border);padding:7px 0;margin:16px 0 6px}
-/* Phone: NO sticky bars (Dave's design — the base block's ≤640 static rule for #toc silently lost on source order to the sticky rule above, same specificity, later block; the strip stuck alone at the topbar's height over the article — Dave's screenshot, Nov 26, 2026. This twin sits after the sticky rule so it wins.) */
-@media (max-width:640px){#toc{position:static}}
+/* Phone (Dave, Dec 8, 2026 — supersedes the Nov 22/26 no-sticky phone rule for the strip): the topbar still scrolls away, but the section strip STICKS at top:0 as the slim minimized bar. top MUST be 0 on phone: at the desktop offset (the topbar's height) the strip floats over the article — that orphaned-strip state was Dave's Nov 26 screenshot defect. This twin sits after the sticky rule so it wins on source order. The ticker script's stickTop() likewise only offsets the strip when the topbar is actually sticky (computed-style check), so the phone top stays 0. */
+@media (max-width:640px){#toc{position:sticky;top:0}}
 .ticker-slug{flex:none;font-family:-apple-system,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
 .ticker-wrap{position:relative;flex:1;min-width:0}
 #toc-list{display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
@@ -106,7 +106,7 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
 @media (max-width:640px){.ticker-slug{display:none}.ticker-item{font-size:12.5px}}
 [id]{scroll-margin-top:112px}
 @media (min-width:641px) and (max-width:900px){[id]{scroll-margin-top:144px}}
-@media (max-width:640px){[id]{scroll-margin-top:12px}}
+@media (max-width:640px){[id]{scroll-margin-top:52px}}
 .sugg label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
 .sugg input[type=text],.sugg textarea{width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--text);font:inherit;font-size:15px}
 .sugg button{margin-top:12px;background:var(--accent);color:#fff;border:0;font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;cursor:pointer}
@@ -525,7 +525,7 @@ document.getElementById('sugg-send').addEventListener('click', function(){
 (function(){
   var toc=document.getElementById('toc'), list=document.getElementById('toc-list'); if(!toc||!list) return;
   var topbar=document.querySelector('.topbar');
-  function stickTop(){ if(topbar) toc.style.top=topbar.offsetHeight+'px'; }
+  function stickTop(){ if(!topbar) return; if(window.getComputedStyle(topbar).position==='sticky'){ toc.style.top=topbar.offsetHeight+'px'; } else { toc.style.top='0px'; } }
   stickTop(); window.addEventListener('resize',stickTop);
   var fl=document.getElementById('ticker-fade-l'), fr=document.getElementById('ticker-fade-r');
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -678,7 +678,8 @@ document.getElementById('sugg-send').addEventListener('click', function(){
      reaches the top of the screen. */
   function spyLine(){
     var tb=document.querySelector('.topbar'), tc=document.getElementById('toc');
-    var h=(tb?tb.offsetHeight:52)+(tc?tc.offsetHeight:40)+2;
+    var tbStuck=tb&&window.getComputedStyle(tb).position==='sticky';
+    var h=(tb?(tbStuck?tb.offsetHeight:0):52)+(tc?tc.offsetHeight:40)+2;
     return h>40&&h<320?h:150;
   }
   function currentSection(y){
