@@ -406,8 +406,13 @@ intro/deck paragraphs; (Fiddletown's Zen saying + reflection — Lenwood
 has no Zen card). FIXED: headlines and section headlines, small-caps
 kickers, photo captions, the masthead, the tip jar, event-card time
 labels and SOURCE lines, quote-card attribution lines, and the pinned
-feature blocks (Hill & Mountain Roads, the Wineries directory, the
-Landmark card).**
+feature blocks (Hill & Mountain Roads, the Wineries directory).
+**The Landmark card LEFT the pinned list on Tue Dec 8, 2026 (Dave's bug
+report — the whole section sat at its fixed size while the rest of the
+paper scaled): the Landmark card now scales whole — its body prose with
+the container ladder, and its .meta kicker and links lines at .75em so
+the card grows proportionally. The Hill & Mountain Roads pin stands;
+never re-pin the Landmark card.**
 **RANGE (Dave, Sat Nov 28, 08:03 PT; LANDED in build 57d4b99): the
 control's range SHRANK — the old 60.8px maximum was too big. The ladder
 is now 16 / 20.7 / 25.3 / 30 / 34.7 / 39.3 / 44px, redistributed evenly
