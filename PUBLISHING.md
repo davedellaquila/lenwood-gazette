@@ -793,18 +793,18 @@ page, Editions Archive, and both holiday guides. The ticker's stickTop
 script still sets the bar's top offset inline — inert while static, and
 correct again at wider widths. Edition rebuilds preserve the rule.
 
-**Running item — 🎁 Free Stuff: the tanker desk (Dave's direction, Nov 16,
-2026):** the front page carries a `FREEBIE:BEGIN…FREEBIE:END` block (main
-column, after the Community Wire) offering Dave's vintage steel tanker desk
-FREE, with its three photos (`images/tanker-desk-hero.jpg`,
-`tanker-desk-office.jpg`, `tanker-desk-drawers.jpg`), pickup at 18231 Llagas
-Creek Dr, Morgan Hill, pointing readers to the Facebook Marketplace listing
-(item 1447887447530120, verified Available/FREE Nov 16). Editions CARRY THE
-BLOCK FORWARD unchanged until the desk is gone — Dave or Marketplace Buddy
-gives the word — then remove it and note the removal in that edition's report.
-The publisher directed this item and its pickup address himself; it sets no
-privacy-gate precedent for anything else. (The same item runs in the
-Fiddletown and Llagas Creek Gazettes.)
+**RETIRED — 🎁 Free Stuff: the tanker desk (ran Nov 16 – Dec 12, 2026):**
+Dave's direction Nov 16, 2026 put a `FREEBIE:BEGIN…FREEBIE:END` block on the
+front page (main column, after the Community Wire) offering his vintage
+steel tanker desk FREE, with its three photos and the Morgan Hill pickup
+address he supplied himself. **Dave's word Sat Dec 12, 2026: "The desk is
+gone" — the block was removed from the live front page the same morning
+(paper commit recorded in the buddy repo) and verified gone on the served
+copy. Do NOT carry it forward, do NOT rebuild it.** The photo files
+(`images/tanker-desk-*.jpg`) remain in the repo as published history; the
+frozen edition snapshots that carried the block stay as they ran. (The
+Fiddletown and Llagas Creek/Kay's Gazettes carried the same item; both
+checked clear Dec 12, 2026.)
 
 **Running feature — 💧 the smart water meter feature (Dave's direction,
 Nov 28, 2026):** the front page carries a `#water-meter-feature` block
