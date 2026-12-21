@@ -174,7 +174,7 @@
    Wire itself**, and qualifying ones (severe-weather warning, flood notice) fire the
    out-of-cycle banner per the hourly poll rule. Set in the Morning; updated at
    Midday/Evening whenever the event picture changes.
-9. **Car Shows (standing section, added Nov 1, 2026 at Dave's direction):** the paper
+9. **Car Shows (standing section, added Nov 1, 2026 at Dave's direction):** **EMPTY-CIRCUIT SUPPRESSION (Dave's standing rule, Mon Dec 21, 2026 — both papers): when the edition's car-shows pull returns NO upcoming shows or meets, the section does not run at all — no heading, no card, no filler "quiet day" item, and no nav/tape entry; it returns on its own the first edition whose pull has at least one upcoming show or meet.** the paper
    carries a 🏁 Car Shows section (`#car-shows`, main column after The Week Ahead)
    listing Bay Area car shows — the South Bay (San Jose, Willow Glen, Morgan Hill,
    Los Gatos, Santa Clara, Gilroy, the Peninsula), the **North Bay included** (Marin,
