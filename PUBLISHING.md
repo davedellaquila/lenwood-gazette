@@ -622,6 +622,15 @@ a one-day item), and covered by the text-size ladder (`.house-tip` rules in
 the fsctl-style block: 13 / 16.8 / 20.5 px). It describes the paper's real
 collapse machinery (gz-collapse h2 toggles). Edition rebuilds preserve it
 verbatim in place.
+**WHOLE-ROW TAP TARGET (Dave's ruling, Dec 22, 2026):** the tip's promise
+means the ENTIRE h2 header row toggles the section — the caret/emoji is
+only the visual indicator. The collapse script adds `gz-collapsible` to
+each registered h2 plus an h2-level click handler (clicks inside an `<a>`
+still navigate; the toggle span keeps its stopPropagation so caret taps
+fire exactly once). Dave caught the icon-only behavior on Fiddletown;
+Fiddletown fixed it (their commit 564a431) and Lenwood applied the same
+fix the same day. A rebuild that reverts to icon-only taps breaks the
+printed promise — treat as a defect.
 
 **Standing element — 📬 The Suggestion Box (added Nov 22, 2026, Dave's
 direction; mirrors the Fiddletown Gazette's box):** after the grid and
