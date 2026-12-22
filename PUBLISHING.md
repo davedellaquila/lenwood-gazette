@@ -451,6 +451,14 @@ p:not(.meta)` ladders from their 13.5px / 16px designed sizes).**
   `html.fs-N .lead p:not(.meta)` ladder from 16px; the Lead's headline
   and meta stay fixed. (No longer provisional — Dave's parity ruling
   adopted the settled Fiddletown spec, which includes this mark.)
+  **SELECTOR FORM (Dec 22, 2026, Dave's catch on the Fiddletown page):**
+  ladder rules for build-emitted copy use DESCENDANT selectors, never
+  child combinators — a build that wraps the Lead body (or any scaled
+  copy) in a container div silently breaks a `>` rule and the text sits
+  at base size at every level. Fiddletown hit exactly that (their lede
+  froze at 16px); the Fiddletown desk checked Lenwood's served page the
+  same morning and confirmed CLEAR — our ladder is descendant-form and
+  the lede + Safety Wire scale 16 → 20.7 → 25.3. Keep it that way.
 - **MARK #3 (provisional) — event cards: the event TITLE, the 📍 location
   line, and the DESCRIPTION paragraph SCALE. The TIME label at the card's
   top and the small-caps SOURCE/metadata line at the bottom stay FIXED**
