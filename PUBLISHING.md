@@ -604,6 +604,17 @@ Pieces, all preserved in every rebuild:
   quoted as results in editions; the footer board is the reader's own
   display, like the reader counts.
 
+**Standing element — the collapse tip (added Dec 21, 2026, Dave's reader
+tip, both papers):** a small house note sits directly under the ticker
+(`</nav>`) and above the Lead — `<p class="house-tip">` reading "A friendly
+tip: tap any section heading to fold that section away — tap it again to
+bring it back. Handy when you're only here for a few things." Tip-styled
+(small, centered, italic, muted), STANDING (every edition carries it, never
+a one-day item), and covered by the text-size ladder (`.house-tip` rules in
+the fsctl-style block: 13 / 16.8 / 20.5 px). It describes the paper's real
+collapse machinery (gz-collapse h2 toggles). Edition rebuilds preserve it
+verbatim in place.
+
 **Standing element — 📬 The Suggestion Box (added Nov 22, 2026, Dave's
 direction; mirrors the Fiddletown Gazette's box):** after the grid and
 before the colophon, the front page carries an `<h2>📬 The Suggestion
