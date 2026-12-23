@@ -654,6 +654,27 @@ never decorates it. Edition rebuilds preserve the box, its styles, and
 the handler verbatim; frozen snapshots keep a working box (a mailto
 still composes from an archived edition — that's fine and intended).
 
+**Standing element — 🤓 Nerdy Stuff (added Dec 23, 2026, Dave's direction,
+mirroring the Fiddletown Gazette's section of the same name):** the main
+column carries, after the Community Wire, an `<h2>🤓 Nerdy Stuff</h2>` and
+the `#nerdy-stuff` card: the standing kicker ("Getting a little nerdy: the
+editor's Substack pieces on how this paper — and the buddy system behind
+it — gets built."), one `.item` carrying the editor's latest Substack
+piece **in full** (kicker line "From the Editor's Substack · No. N ·
+<date>", h3 title, deck, cover figure, the complete text with its links,
+and a "📖 Read it on Substack →" line), then the standing Buddy OS teaser
+and Teaser Bank lines. **Contents change only on Dave's direction** — when
+he names a new piece, replace the item's contents wholesale from the
+approved draft he names; never summarize, never edit the text. Edition
+rebuilds carry the section forward **unchanged** (it is not a daily desk);
+the ticker picks its h2 up automatically (chip: "🤓 Nerdy Stuff" →
+#nerdy-stuff). First piece: No. 4, "The Database Is the Backend"
+(Dec 23, 2026), full text + cover (`images/nerdy-database-backend.jpg`),
+with Dave's link set carried in the text (Fiddletown Gazette → its site,
+events viewer → events.fiddletowngazette.com, Places guides →
+places.fiddletowngazette.com, Places pages → places.lenwoodgazette.com,
+markers → markers.fiddletowngazette.com).
+
 **Standing sidebar section — 💿 Album of the Day (added Nov 22, 2026, Dave's
 direction):** the sidebar carries an `ALBUM:BEGIN…ALBUM:END` block (h2 +
 card, both `id="album-of-the-day"`, between the Weather and History
