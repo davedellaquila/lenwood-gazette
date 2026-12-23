@@ -673,7 +673,9 @@ the ticker picks its h2 up automatically (chip: "🤓 Nerdy Stuff" →
 with Dave's link set carried in the text (Fiddletown Gazette → its site,
 events viewer → events.fiddletowngazette.com, Places guides →
 places.fiddletowngazette.com, Places pages → places.lenwoodgazette.com,
-markers → markers.fiddletowngazette.com).
+markers → markers.fiddletowngazette.com, burger guide →
+burgers.fiddletowngazette.com — the last added Dec 23, 2026 on Dave’s
+approval).
 
 **Standing sidebar section — 💿 Album of the Day (added Nov 22, 2026, Dave's
 direction):** the sidebar carries an `ALBUM:BEGIN…ALBUM:END` block (h2 +
