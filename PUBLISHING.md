@@ -669,7 +669,11 @@ direction, built to Jonny's spec):** readers can reorder the paper's
 sections on their own device. The door is the "🗂️ Arrange the paper"
 button in the topbar beside the Text size control (`#arrange-btn`).
 Inside the mode, sections are rows (title + one-line description) with
-↑ / ↓ buttons at 44px targets; changes save on the spot; "Done" returns to the reordered paper;
+↑ / ↓ buttons at 44px targets — plus, since Dec 24, 2026 (Dave's
+ruling), ⇈ / ⇊ jump buttons bracketing the steppers in the order
+⇈ ↑ ↓ ⇊, also 44px: ⇈ lands the section first among its column's
+movables (directly under the pinned pair, never above them), ⇊ last
+among them; changes save on the spot; "Done" returns to the reordered paper;
 "Reset to the paper's order" sits at the mode's foot. **The Lead and
 the Safety Wire are pinned first** and the mode says so ("Always first:
 the day's lead and the safety wire"). House furniture (Suggestion Box,

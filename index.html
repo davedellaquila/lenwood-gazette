@@ -162,7 +162,7 @@ html.lg-arr-pending .grid{visibility:hidden}
 .arrange-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--border)}
 .arrange-row.pinned{opacity:.62}
 .arrange-txt{flex:1;min-width:0}
-.arrange-txt b{display:block;font-size:16px;line-height:1.3}
+.arrange-txt b{display:block;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .arrange-txt span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:1px}
 .arrange-pin{flex:none;font-size:15px}
 .arrange-btns{display:flex;gap:6px;flex:none}
@@ -617,7 +617,7 @@ function applyOrder(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(fullOrder));}catch(e){}}
 function titleOf(u){return u.h2.textContent.replace(/[\u25B8\u25BE]/g,'').replace(/\s+/g,' ').trim();}
 function rowHTML(u,desc,first,last,col){
-  return '<div class="arrange-row" data-key="'+u.key+'" data-col="'+col+'"><span class="arrange-grip" aria-hidden="true" title="Drag to reorder">⠿</span><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button></div></div>';
+  return '<div class="arrange-row" data-key="'+u.key+'" data-col="'+col+'"><span class="arrange-grip" aria-hidden="true" title="Drag to reorder">⠿</span><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-jump="-1" aria-label="Move to top" '+(first?'disabled':'')+'>&#8648;</button><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button><button type="button" data-jump="1" aria-label="Move to bottom" '+(last?'disabled':'')+'>&#8650;</button></div></div>';
 }
 function renderPanel(){
   var pin=document.getElementById('arrange-pinned');
@@ -654,6 +654,16 @@ function move(key,dir){
   if(i<0||j<0||j>=sibs.length)return;
   var ia=fullOrder.indexOf(sibs[i]),ib=fullOrder.indexOf(sibs[j]);
   fullOrder[ia]=sibs[j];fullOrder[ib]=sibs[i];
+  save();applyOrder();renderPanel();
+}
+function jumpTo(key,dir){
+  var col=(EDIT.filter(function(e){return e.key===key;})[0]||{}).col;
+  var sibs=EDIT.filter(function(e){return e.col===col&&findUnit(e.key);}).map(function(e){return e.key;});
+  sibs.sort(function(a,b){return fullOrder.indexOf(a)-fullOrder.indexOf(b);});
+  var i=sibs.indexOf(key);if(i<0)return;
+  sibs.splice(i,1);if(dir<0)sibs.unshift(key);else sibs.push(key);
+  var slots=[];fullOrder.forEach(function(k,x){if(sibs.indexOf(k)>=0)slots.push(x);});
+  sibs.forEach(function(k,x){fullOrder[slots[x]]=k;});
   save();applyOrder();renderPanel();
 }
 var overlay=document.getElementById('arrange-overlay');
@@ -739,10 +749,13 @@ listEl.addEventListener('pointermove',function(ev){
 listEl.addEventListener('pointerup',function(){endDrag(true);});
 listEl.addEventListener('pointercancel',function(){endDrag(false);});
 document.getElementById('arrange-list').addEventListener('click',function(ev){
-  var b=ev.target.closest?ev.target.closest('button[data-move]'):null;
+  var b=ev.target.closest?ev.target.closest('button[data-move],button[data-jump]'):null;
   if(!b||b.disabled)return;
   var row=b.closest('.arrange-row');
-  if(row)move(row.getAttribute('data-key'),parseInt(b.getAttribute('data-move'),10));
+  if(!row)return;
+  var key=row.getAttribute('data-key');
+  if(b.hasAttribute('data-jump'))jumpTo(key,parseInt(b.getAttribute('data-jump'),10));
+  else move(key,parseInt(b.getAttribute('data-move'),10));
 });
 })();
 </script>
