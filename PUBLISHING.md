@@ -654,6 +654,16 @@ never decorates it. Edition rebuilds preserve the box, its styles, and
 the handler verbatim; frozen snapshots keep a working box (a mailto
 still composes from an archived edition — that's fine and intended).
 
+**Standing element — sister-paper link (added Dec 24, 2026, Dave's
+ruling on Events Buddy's click-path audit, fix 6):** the front page
+carries a STANDING link to the sister paper in its furniture, never in
+editorial text: the topbar nav's "Sister Paper" item AND the colophon's
+"Sister paper:" line both point at the canonical
+**https://fiddletowngazette.com/** (the Fiddletown Gazette). Edition
+rebuilds preserve both verbatim — never drop them, never revert them
+to the old github.io address. (The Nerdy Stuff piece's in-text links
+are the approved Substack text and are NOT this element.)
+
 **Standing element — 🗂️ Arrange the paper (added Dec 23, 2026, Dave's
 direction, built to Jonny's spec):** readers can reorder the paper's
 sections on their own device. The door is the "🗂️ Arrange the paper"
