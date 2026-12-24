@@ -617,7 +617,7 @@ function applyOrder(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(fullOrder));}catch(e){}}
 function titleOf(u){return u.h2.textContent.replace(/[\u25B8\u25BE]/g,'').replace(/\s+/g,' ').trim();}
 function rowHTML(u,desc,first,last,col){
-  return '<div class="arrange-row" data-key="'+u.key+'" data-col="'+col+'"><span class="arrange-grip" aria-hidden="true" title="Drag to reorder">⠿</span><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-jump="-1" aria-label="Move to top" '+(first?'disabled':'')+'>&#8648;</button><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button><button type="button" data-jump="1" aria-label="Move to bottom" '+(last?'disabled':'')+'>&#8650;</button></div></div>';
+  return '<div class="arrange-row" data-key="'+u.key+'" data-col="'+col+'"><span class="arrange-grip" aria-hidden="true" title="Drag to reorder">⠿</span><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-jump="-1" aria-label="Move to top" '+(first?'disabled':'')+'>&#10514;</button><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button><button type="button" data-jump="1" aria-label="Move to bottom" '+(last?'disabled':'')+'>&#10515;</button></div></div>';
 }
 function renderPanel(){
   var pin=document.getElementById('arrange-pinned');
