@@ -113,6 +113,7 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
 </style>
 <script id="fsctl-boot">/* Text-size control (Dave, Nov 5, 2026): apply the reader's saved level before first paint. REBASED scale (Dave, Nov 5): level 1 = 100% (the old "normal") is the smallest setting AND the default; the scale climbs from there. */
 try{var n=parseInt(localStorage.getItem('lg-font-size'),10);if(!(n>=0))n=0; if(n>2)n=2;document.documentElement.classList.add('fs-'+n);}catch(e){document.documentElement.classList.add('fs-0');}</script>
+<script id="arrange-boot">/* Reader section arrangement — boot (standing element, added Dec 23, 2026, Dave's direction, Jonny's spec): read the reader's saved section order before first paint and hold the grid until the arrange script applies it, so the paper never visibly shuffles itself. Key: lg-section-order (this paper's own; Fiddletown's is fg-section-order). The 3s timer is a dead-man's switch: if the arrange script ever fails to run, the paper shows in its printed order rather than staying hidden. */try{var __lgo=JSON.parse(localStorage.getItem('lg-section-order')||'[]');if(Array.isArray(__lgo)&&__lgo.length){window.__lgOrder=__lgo;document.documentElement.classList.add('lg-arr-pending');setTimeout(function(){document.documentElement.classList.remove('lg-arr-pending');},3000);}}catch(e){}</script>
 <style id="fsctl-style">
 /* Text-size control (Dave, Nov 5, 2026): five reader-chosen levels — small A, five dots, big A in the
    top bar before the Tip Jar (Dave's design, same as the sister paper). REBASED SCALE (Dave, Nov 5, 2026):
@@ -144,6 +145,33 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
 .fs-dot.on{background:var(--gold);border-color:var(--gold)}
 @media (max-width:640px){.fsctl{gap:5px}.fs-dot{width:8px;height:8px}}
 </style>
+<style id="arrange-style">
+/* Reader section arrangement (standing element, added Dec 23, 2026): the grid stays hidden until a saved order is applied (boot class), the topbar door, and the Arrange mode panel. Buttons are 44px targets; no drag anywhere. */
+html.lg-arr-pending .grid{visibility:hidden}
+#arrange-btn{background:transparent;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+#arrange-btn:hover{background:var(--accent);color:#fff}
+#arrange-overlay{position:fixed;inset:0;background:rgba(16,38,46,.55);z-index:300;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 10px}
+#arrange-overlay[hidden]{display:none}
+.arrange-card{background:var(--paper);color:var(--ink);border-radius:14px;max-width:560px;width:100%;padding:18px 18px 16px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.arrange-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.arrange-head .arrange-title{font-size:21px;margin:0;font-weight:700;font-family:Georgia,serif}
+#arrange-close{width:44px;height:44px;flex:none;font-size:17px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--ink);cursor:pointer}
+.arrange-note{font-size:13.5px;color:var(--muted);margin:8px 0 4px;line-height:1.45}
+.arrange-pin-note{font-size:13px;color:var(--muted);font-style:italic;margin:2px 0 6px}
+.arrange-group{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px;font-weight:700}
+.arrange-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid var(--border)}
+.arrange-row.pinned{opacity:.62}
+.arrange-txt{flex:1;min-width:0}
+.arrange-txt b{display:block;font-size:16px;line-height:1.3}
+.arrange-txt span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:1px}
+.arrange-pin{flex:none;font-size:15px}
+.arrange-btns{display:flex;gap:6px;flex:none}
+.arrange-btns button{width:44px;height:44px;font-size:19px;line-height:1;border-radius:10px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.arrange-btns button:disabled{opacity:.28;cursor:default}
+.arrange-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+#arrange-reset{background:transparent;border:none;color:var(--muted);font-size:13.5px;text-decoration:underline;cursor:pointer;padding:10px 4px}
+#arrange-done{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+</style>
 <style id="hill-roads-style">
 #hill-roads .pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px}
 #hill-roads .pc-fig{margin:0}
@@ -155,7 +183,8 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
 </style>
 </head>
 <body>
-<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Lenwood Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 3" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><span class="tb-readers" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today></span> / <span data-rc-total></span></span><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></div>
+<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="background:none;border:none;font:inherit;color:inherit;font-weight:700;cursor:pointer;padding:0;display:flex;align-items:center;gap:6px">🗞️ The Lenwood Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="archive.html">Editions Archive</a><a href="#colophon">About</a></nav><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 3" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><button id="arrange-btn" type="button" aria-haspopup="dialog">🗂️ Arrange the paper</button>
+<span class="tb-readers" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today></span> / <span data-rc-total></span></span><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></div>
 
 <header class="masthead fx-yule">
 <!-- ============================================================
@@ -316,6 +345,8 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
     <div class="item"><p><b>🌧️ Christmas Eve rain, on the evening forecast.</b> The Lenwood point forecast this evening: mostly cloudy tonight near 40&deg;F, rising to about 43&deg;F overnight; Thursday mostly cloudy near 58&deg;F with light rain possible, then rain Thursday night (100%, a half to three quarters of an inch, south-southeast winds gusting to 29 mph), and Christmas Day rain likely before 10:00 AM (60%), then mostly sunny near 60&deg;F &mdash; with rain returning Friday night (80%). Plan Christmas Eve travel for wet, gusty roads late Thursday. <span class="ev-src">Source: <a href="https://api.weather.gov/gridpoints/MTR/99,76/forecast">NWS San Francisco &mdash; Lenwood point forecast</a>, checked ~5:30 PM.</span></p></div>
     <div class="item"><p><b>🚧 Roads at 5:32 PM: hill crossings clear; the SR-92 bridge wind advisory stands.</b> Evening Caltrans reports again found no traffic restrictions on SR-17, SR-9, SR-35 or SR-130. SR-92 carries a high wind advisory at the San Mateo&ndash;Hayward Bridge &mdash; travel is not recommended there for campers, trailers or permit loads. I-680&rsquo;s only report entries remain the dense fog advisories far north at the Benicia&ndash;Martinez Bridge and from Gold Hill Rd in Fairfield to Benicia. No major closure on the valley freeways was verified at the evening check. Anything breaking joins this wire at the next hourly check. <span class="ev-src">Source: Caltrans road reports, read 5:32 PM.</span></p></div>
     <div class="item"><p><b>The other wire desks.</b> AlertSCC / Santa Clara County OEM showed no new alert verified this evening, Valley Water carries no flood notice beyond the NWS coastal alerts above, and no new Lenwood-relevant VTA alert was verified beyond the warming-center rides. The City of San Jose emergency-alerts page remains unreadable to the desk (the city site returns 403 / Access Denied, rechecked this evening), so no city item is printed from it this edition. <span class="ev-src">Checked ~5:30 PM, except where a check time is stated.</span></p></div>
+  </div>
+  <h2>🏔️ Hill & Mountain Roads — the crossings, live</h2>
   <div class="item" id="hill-roads">
     <p class="meta">THE HILL CROSSINGS VALLEY DRIVERS USE · CAMERA STILLS REFRESH EVERY COUPLE OF MINUTES · BOTH CAMERAS ALSO STREAM LIVE VIDEO — TAP A PICTURE, THEN ▶ WATCH LIVE · ROAD REPORTS READ FRESH FOR THIS PANEL — SEE EACH LINE · TAP A PICTURE TO ENLARGE</p>
     <p>The mountain roads out of the valley, as the cameras see them right now — and, for the climbs Caltrans keeps no camera on, the road report that carries their word. Every edition re-reads all seven crossings' reports fresh rather than carrying a status forward.</p>
@@ -364,7 +395,7 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
     <div class="item"><p><b>Events-database check.</b> The Gold Country events database was checked this morning for DWA and SCBMCC events inside this paper&rsquo;s map: none fall in the coming days &mdash; DWA&rsquo;s next database entry is its Camping While Awesome Classic Rally, April 29&ndash;May 2, 2027 at Parkfield, outside this paper&rsquo;s window, and no SCBMCC entry was found in the database. <span class="ev-src">Source: Gold Country events database, checked ~6:00 AM.</span></p></div>
   </div>
 
-  <h2>🏁 Car Shows — the Bay Area circuit</h2>
+  <h2 id="car-shows">🏁 Car Shows — the Bay Area circuit</h2>
       <div class="item"><p><b><span class="ev-time">Wed Dec 23, 7:00 PM</span> &mdash; <a href="https://californiacarsandkulture.com/reoccurring">Cars &amp; Boba &mdash; Weekly Wednesday Car Meet</a></b> &middot; Morgan Hill &mdash; the weekly Wednesday evening meet, from 7:00 PM; check for holiday changes before driving. <span class="ev-src">Source: California Cars &amp; Kulture &mdash; recurring meets, checked this morning.</span></p></div>
     <div class="item"><p><b><span class="ev-time">Sat Dec 26, 7:00 AM&ndash;9:30 AM</span> &mdash; <a href="https://californiacarsandkulture.com/car-shows">Capitola Cars &amp; Coffee</a></b> &middot; Capitola Mall, 1855 41st Avenue, Capitola &mdash; the weekly Saturday gathering for classics and other enthusiast vehicles, 7:00&ndash;9:30 AM. <span class="ev-src">Source: California Cars &amp; Kulture.</span></p></div>
     <div class="item"><p><b><span class="ev-time">Sat Dec 26, 8:00 AM&ndash;10:00 AM</span> &mdash; <a href="https://popsnbangs.com/bay-area/">Le Pit Club Pit Stop, Orinda</a></b> &middot; Village Inn Caf&eacute;, Orinda &mdash; the second-and-fourth-Saturday gathering, 8:00&ndash;10:00 AM, canceled in rain. <span class="ev-src">Source: Bay Area car calendar.</span></p></div>
@@ -380,7 +411,6 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
     <div class="item"><p><b><span class="ev-time">Sun Jan 10, 7:00 AM&ndash;10:00 AM</span> &mdash; <a href="https://popsnbangs.com/bay-area/">Cars and Coffee Peninsula</a></b> &middot; Woodside Plaza (Breakers Cafe), Peninsula &mdash; the Peninsula cars &amp; coffee, 7:00&ndash;10:00 AM. <span class="ev-src">Source: Bay Area car calendar, checked this morning.</span></p></div>
     <div class="item"><p><b><span class="ev-time">Sat Jan 16, 8:00 AM&ndash;10:00 AM</span> &mdash; <a href="https://popsnbangs.com/bay-area/">Pre-Stage, San Rafael</a></b> &middot; Lagoon Park, Marin County Civic Center, San Rafael &mdash; the North Bay Pre-Stage gathering, 8:00&ndash;10:00 AM. <span class="ev-src">Source: Bay Area car calendar.</span></p></div>
     <div class="item"><p><b>Alice&rsquo;s Restaurant watch.</b> No weekend car/bike gathering at Alice&rsquo;s (17288 Skyline Blvd, Woodside) was publicly posted at this morning&rsquo;s press time or rechecked this evening. The desk keeps watching the crossroads.</p></div>
-  </div>
 
   <h2>📍 Landmark of the Day</h2>
   <div class="item" id="landmark-of-the-day">
@@ -462,7 +492,6 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
 
 
 </main>
-</main>
 <aside>
   <h2 id="around-town">Around Town</h2>
   <div>
@@ -498,6 +527,153 @@ html:is(.fs-1,.fs-2) :is(.grid,.footer) :is(p,li,td,div,blockquote,a){overflow-w
     <div class="item"><p><b>TONIGHT: the full Cold Moon &mdash; a supermoon, the closest full moon of the year.</b> The Moon reaches full this evening (December 24, 01:28 UTC &mdash; tonight, valley time) at perigee distance, about 356,700 km away, so it rises big and bright in the east at nightfall and washes out faint sky all night. The Ursid meteor shower, past its December 22 peak at roughly 10 meteors an hour under a perfect sky, is no match for that moonlight &mdash; look north and lower expectations honestly. <span class="ev-src">Source: <a href="https://freeastrotools.com/calendar/astronomy/2026/12/">Astronomy Calendar &mdash; December 2026</a>; <a href="https://peabody.kids/pdf/blog/ursids-2026">Peabody &mdash; Ursids 2026</a>.</span></p></div>
     <div class="item"><p><b>Planets.</b> Saturn is the evening planet, golden and high in the south at nightfall, up until around midnight. Jupiter and Mars rise later and stand high before dawn, Jupiter much the brighter; brilliant Venus blazes low in the southeast before sunrise. From the valley floor the Moon, Saturn and (late) Jupiter are the reliable show; the drive up Mt. Hamilton toward Lick Observatory buys darker sky, though no drive outruns a full Moon. <span class="ev-src">Source: <a href="https://peabody.kids/pdf/blog/ursids-2026">Peabody &mdash; Ursids 2026 sky notes</a>, checked this morning; evening sky note: tonight is mostly cloudy on the Lenwood forecast, so expect the full Moon&rsquo;s glow through cloud more often than a clear view &mdash; NWS forecast, checked ~5:30 PM.</span></p></div>
   </div>
+</aside>
+</div>
+<!-- ARRANGE:BEGIN — reader section arrangement (standing element, added Dec 23, 2026, Dave's direction, built to Jonny's spec; rebuilds must preserve this block, the #arrange-btn door in the topbar, and the arrange-boot + arrange-style blocks in the head). One door beside the Text size control; inside the mode, sections are rows with ↑/↓ buttons (44px) — no drag on any device. The Lead and the Safety Wire are pinned first. Order persists per device in localStorage key lg-section-order, applied before first paint by the boot script. Web-only: the email digest is untouched. Collapse state is a separate key and a separate verb. -->
+<div id="arrange-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="arrange-title">
+  <div class="arrange-card">
+    <div class="arrange-head"><p class="arrange-title" id="arrange-title">Arrange the paper</p><button id="arrange-close" type="button" aria-label="Close — back to the paper">✕</button></div>
+    <p class="arrange-note">Put the sections in the order you like to read them. Changes save on the spot, and your arrangement lives on this device — a new device starts from the paper&rsquo;s own order.</p>
+    <div id="arrange-pinned"></div>
+    <p class="arrange-pin-note">Always first: the day&rsquo;s lead and the safety wire.</p>
+    <div id="arrange-list"></div>
+    <div class="arrange-foot"><button id="arrange-reset" type="button">Reset to the paper&rsquo;s order</button><button id="arrange-done" type="button">Done</button></div>
+  </div>
+</div>
+<script id="arrange-script">
+(function(){
+'use strict';
+var KEY='lg-section-order';
+var EDIT=[
+ {key:'hill-roads',col:'main',desc:'The mountain crossings, live — cameras and road reports for the climbs out of the valley.'},
+ {key:'weather-events',col:'main',desc:'Significant weather, told as news while it develops.'},
+ {key:'today-events',col:'main',desc:'What is still ahead today — the valley, Santa Cruz and the coast.'},
+ {key:'week-events',col:'main',desc:'The days after today, in date order.'},
+ {key:'car-shows',col:'main',desc:'Bay Area car shows and meets, in date order.'},
+ {key:'landmark-of-the-day',col:'main',desc:'One place a day from the Santa Cruz & South Bay places database.'},
+ {key:'community-wire',col:'main',desc:'Notable posts from official and public pages, summarized and linked.'},
+ {key:'nerdy-stuff',col:'main',desc:'The editor’s Substack pieces on how this paper gets built — in full.'},
+ {key:'around-town',col:'side',desc:'The short version — tonight, the roads and the coast at a glance.'},
+ {key:'album-of-the-day',col:'side',desc:'Music Buddy’s record pick of the day.'},
+ {key:'listening-to',col:'side',desc:'What the paper is listening to right now.'},
+ {key:'history',col:'side',desc:'This day in history — San Jose and the valley first.'},
+ {key:'sky',col:'side',desc:'Tonight’s sky over the valley — the moon, the planets, and what is worth the drive up Mt. Hamilton.'}
+];
+var EDIT_KEYS=EDIT.map(function(e){return e.key;});
+function storedOrder(){try{var o=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(o)?o.filter(function(k){return EDIT_KEYS.indexOf(k)>=0;}):[];}catch(e){return[];}}
+function mergeOrder(saved){
+  var out=saved.slice();
+  EDIT_KEYS.forEach(function(k,idx){
+    if(out.indexOf(k)>=0)return;
+    var pos=0;
+    for(var i=idx-1;i>=0;i--){var p=out.indexOf(EDIT_KEYS[i]);if(p>=0){pos=p+1;break;}}
+    out.splice(pos,0,k);
+  });
+  return out;
+}
+var fullOrder=mergeOrder(storedOrder());
+function findUnit(key){
+  var el=document.getElementById(key);
+  if(!el)return null;
+  var h2=(el.tagName==='H2')?el:el.previousElementSibling;
+  if(!h2||h2.tagName!=='H2')return null;
+  var nodes=[h2],n=h2.nextElementSibling;
+  while(n&&n.tagName!=='H2'){nodes.push(n);n=n.nextElementSibling;}
+  return {key:key,h2:h2,nodes:nodes,parent:h2.parentElement};
+}
+function presentUnits(col){
+  var list=[];
+  EDIT.forEach(function(e){if(e.col!==col)return;var u=findUnit(e.key);if(u)list.push(u);});
+  list.sort(function(a,b){
+    var pa=Array.prototype.indexOf.call(a.parent.children,a.h2),pb=Array.prototype.indexOf.call(b.parent.children,b.h2);
+    return pa-pb;
+  });
+  return list;
+}
+function applyOrder(){
+  ['main','side'].forEach(function(col){
+    var units=presentUnits(col);
+    if(units.length<2)return;
+    var parent=units[0].parent;
+    var desired=units.slice().sort(function(a,b){return fullOrder.indexOf(a.key)-fullOrder.indexOf(b.key);});
+    var same=true;
+    for(var i=0;i<units.length;i++){if(units[i].key!==desired[i].key){same=false;break;}}
+    if(same)return;
+    var slots=units.map(function(u){var ph=document.createComment('arrange-slot');u.nodes[0].parentElement.insertBefore(ph,u.nodes[0]);return ph;});
+    desired.forEach(function(u,idx){
+      var slot=slots[idx];
+      u.nodes.forEach(function(node){slot.parentElement.insertBefore(node,slot);});
+    });
+    slots.forEach(function(ph){if(ph.parentElement)ph.parentElement.removeChild(ph);});
+  });
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(fullOrder));}catch(e){}}
+function titleOf(u){return u.h2.textContent.replace(/[\u25B8\u25BE]/g,'').replace(/\s+/g,' ').trim();}
+function rowHTML(u,desc,first,last){
+  return '<div class="arrange-row" data-key="'+u.key+'"><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button></div></div>';
+}
+function renderPanel(){
+  var pin=document.getElementById('arrange-pinned');
+  var lead=document.getElementById('the-lead');
+  var sw=findUnit('safety-wire');
+  var pinHTML='';
+  pinHTML+='<div class="arrange-row pinned"><div class="arrange-txt"><b>The Lead</b><span>The day’s top story, as the editor calls it.</span></div><span class="arrange-pin" aria-hidden="true">📌</span></div>';
+  if(sw)pinHTML+='<div class="arrange-row pinned"><div class="arrange-txt"><b></b><span>Closures, warnings and the day’s safety picture.</span></div><span class="arrange-pin" aria-hidden="true">📌</span></div>';
+  pin.innerHTML=pinHTML;
+  if(sw)pin.querySelectorAll('.arrange-row')[1].querySelector('b').textContent=titleOf(sw);
+  var list=document.getElementById('arrange-list');
+  var html='';
+  [['main','Main column'],['side','Sidebar']].forEach(function(g){
+    var units=presentUnits(g[0]);
+    units.sort(function(a,b){return fullOrder.indexOf(a.key)-fullOrder.indexOf(b.key);});
+    if(!units.length)return;
+    html+='<p class="arrange-group">'+g[1]+'</p>';
+    units.forEach(function(u,i){
+      var meta=EDIT.filter(function(e){return e.key===u.key;})[0];
+      html+=rowHTML(u,meta.desc,i===0,i===units.length-1);
+    });
+  });
+  list.innerHTML=html;
+  list.querySelectorAll('.arrange-row').forEach(function(row){
+    var u=findUnit(row.getAttribute('data-key'));
+    if(u)row.querySelector('b').textContent=titleOf(u);
+  });
+}
+function move(key,dir){
+  var col=(EDIT.filter(function(e){return e.key===key;})[0]||{}).col;
+  var sibs=EDIT.filter(function(e){return e.col===col&&findUnit(e.key);}).map(function(e){return e.key;});
+  sibs.sort(function(a,b){return fullOrder.indexOf(a)-fullOrder.indexOf(b);});
+  var i=sibs.indexOf(key),j=i+dir;
+  if(i<0||j<0||j>=sibs.length)return;
+  var ia=fullOrder.indexOf(sibs[i]),ib=fullOrder.indexOf(sibs[j]);
+  fullOrder[ia]=sibs[j];fullOrder[ib]=sibs[i];
+  save();applyOrder();renderPanel();
+}
+var overlay=document.getElementById('arrange-overlay');
+function openPanel(){renderPanel();overlay.hidden=false;document.body.style.overflow='hidden';var c=document.getElementById('arrange-close');if(c)c.focus();}
+function closePanel(){overlay.hidden=true;document.body.style.overflow='';}
+try{applyOrder();}catch(e){}
+document.documentElement.classList.remove('lg-arr-pending');
+var btn=document.getElementById('arrange-btn');
+if(btn)btn.addEventListener('click',openPanel);
+document.getElementById('arrange-done').addEventListener('click',closePanel);
+document.getElementById('arrange-close').addEventListener('click',closePanel);
+overlay.addEventListener('click',function(ev){if(ev.target===overlay)closePanel();});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&!overlay.hidden)closePanel();});
+document.getElementById('arrange-reset').addEventListener('click',function(){
+  fullOrder=EDIT_KEYS.slice();
+  try{localStorage.removeItem(KEY);}catch(e){}
+  applyOrder();renderPanel();
+});
+document.getElementById('arrange-list').addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('button[data-move]'):null;
+  if(!b||b.disabled)return;
+  var row=b.closest('.arrange-row');
+  if(row)move(row.getAttribute('data-key'),parseInt(b.getAttribute('data-move'),10));
+});
+})();
+</script>
+<!-- ARRANGE:END -->
 <h2>📬 The Suggestion Box</h2>
   <div class="card sugg" id="suggestion-box">
     <p>Feedback, comments, corrections, and story tips for this edition — all welcome. Tell us what the paper got right, what it missed, and what it should cover next.</p>

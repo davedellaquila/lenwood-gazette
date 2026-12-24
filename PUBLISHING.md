@@ -654,6 +654,46 @@ never decorates it. Edition rebuilds preserve the box, its styles, and
 the handler verbatim; frozen snapshots keep a working box (a mailto
 still composes from an archived edition — that's fine and intended).
 
+**Standing element — 🗂️ Arrange the paper (added Dec 23, 2026, Dave's
+direction, built to Jonny's spec):** readers can reorder the paper's
+sections on their own device. The door is the "🗂️ Arrange the paper"
+button in the topbar beside the Text size control (`#arrange-btn`).
+Inside the mode, sections are rows (title + one-line description) with
+↑ / ↓ buttons at 44px targets — buttons only, no drag on any device;
+changes save on the spot; "Done" returns to the reordered paper;
+"Reset to the paper's order" sits at the mode's foot. **The Lead and
+the Safety Wire are pinned first** and the mode says so ("Always first:
+the day's lead and the safety wire"). House furniture (Suggestion Box,
+colophon, pointers) never moves. Persistence: per-device localStorage
+key **`lg-section-order`** (Fiddletown's is `fg-section-order`), applied
+by the `arrange-boot` script in the head before first paint (the grid
+holds hidden under `lg-arr-pending` until `arrange-script` applies the
+order — the paper never visibly shuffles). A section absent from an
+edition simply waits in the saved list; a new section lands at its
+editorial position until moved. Sections move within their own column
+(main / sidebar) — the panel labels the two groups. Web-only: the email
+digest is untouched. Collapse state is a separate key and a separate
+verb. The pieces: `arrange-boot` + `arrange-style` in the head,
+`#arrange-btn` in the topbar, and the `ARRANGE:BEGIN…ARRANGE:END` block
+(panel + `arrange-script`) right after the grid. **Rebuilds must
+preserve all of it, and the section registry inside `arrange-script`
+(the EDIT list) must gain any new section the paper adds.**
+
+**STRUCTURE GATE — check before every publish (added Dec 23, 2026,
+after a day of editions shipped with broken nesting):** the front
+page's sections must be SIBLINGS — `<main>`'s children are exactly the
+section units in editorial order (h2 + body), `<aside>`'s children are
+exactly the sidebar units, and the Suggestion Box + colophon sit AFTER
+the grid at body level. Every section carries its h2 (a panel without
+its heading loses its ticker chip and its collapse registration). On
+Dec 23, 2026 all three editions shipped with `#safety-wire` unclosed —
+Hill & Mountain Roads (which had also lost its h2), Weather Events,
+Today, the Week Ahead and Car Shows nested inside it — and with
+`</aside>` missing, so the Suggestion Box and colophon rendered inside
+the sidebar column on desktop. It rendered "fine" and nobody caught it
+by eye. Verify the parsed DOM (main/aside children), not the source
+text and not the look of the page.
+
 **Standing element — 🤓 Nerdy Stuff (added Dec 23, 2026, Dave's direction,
 mirroring the Fiddletown Gazette's section of the same name):** the main
 column carries, after the Community Wire, an `<h2>🤓 Nerdy Stuff</h2>` and
