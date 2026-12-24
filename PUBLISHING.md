@@ -659,8 +659,7 @@ direction, built to Jonny's spec):** readers can reorder the paper's
 sections on their own device. The door is the "🗂️ Arrange the paper"
 button in the topbar beside the Text size control (`#arrange-btn`).
 Inside the mode, sections are rows (title + one-line description) with
-↑ / ↓ buttons at 44px targets — buttons only, no drag on any device;
-changes save on the spot; "Done" returns to the reordered paper;
+↑ / ↓ buttons at 44px targets; changes save on the spot; "Done" returns to the reordered paper;
 "Reset to the paper's order" sits at the mode's foot. **The Lead and
 the Safety Wire are pinned first** and the mode says so ("Always first:
 the day's lead and the safety wire"). House furniture (Suggestion Box,
@@ -673,7 +672,17 @@ edition simply waits in the saved list; a new section lands at its
 editorial position until moved. Sections move within their own column
 (main / sidebar) — the panel labels the two groups. Web-only: the email
 digest is untouched. Collapse state is a separate key and a separate
-verb. The pieces: `arrange-boot` + `arrange-style` in the head,
+verb. **DRAG EXPERIMENT (Dec 23, 2026, Dave's direction — Lenwood
+only; Fiddletown stays buttons-only):** rows also drag, by the ⠿ grip
+handle at each row's left — drag initiates from the handle ONLY (the
+handle carries `touch-action:none`; the list scrolls normally from
+anywhere else), the dragged row lifts (shadow + 2% scale) and follows
+the pointer, siblings ease aside to open the landing gap, the list
+auto-scrolls near the overlay's edges, and on drop the row settles with
+a brief highlight while the save + paper reorder happen on the spot.
+The mode's instruction line says so: "Drag a section by its handle, or
+use the arrows." Buttons remain the accessible verb and the fallback.
+The pieces: `arrange-boot` + `arrange-style` in the head,
 `#arrange-btn` in the topbar, and the `ARRANGE:BEGIN…ARRANGE:END` block
 (panel + `arrange-script`) right after the grid. **Rebuilds must
 preserve all of it, and the section registry inside `arrange-script`

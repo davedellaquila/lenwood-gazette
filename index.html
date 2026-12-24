@@ -171,6 +171,15 @@ html.lg-arr-pending .grid{visibility:hidden}
 .arrange-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
 #arrange-reset{background:transparent;border:none;color:var(--muted);font-size:13.5px;text-decoration:underline;cursor:pointer;padding:10px 4px}
 #arrange-done{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.arrange-dragtip{font-size:13.5px;color:var(--ink);margin:4px 0 2px}
+.arrange-grip{flex:none;width:34px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--muted);cursor:grab;touch-action:none;border-radius:8px;-webkit-user-select:none;user-select:none}
+.arrange-grip:active{cursor:grabbing}
+.arrange-row{transition:transform .18s ease}
+.arrange-row.dragging{transition:none;position:relative;z-index:5;background:var(--paper);box-shadow:0 10px 28px rgba(16,38,46,.30);border-radius:8px;opacity:.97}
+body.arrange-dragging,body.arrange-dragging *{cursor:grabbing!important}
+body.arrange-dragging{-webkit-user-select:none;user-select:none}
+@keyframes arrangeSettle{from{background:rgba(11,114,133,.18)}to{background:transparent}}
+.arrange-row.settled{animation:arrangeSettle .9s ease}
 </style>
 <style id="hill-roads-style">
 #hill-roads .pc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px}
@@ -534,6 +543,7 @@ html.lg-arr-pending .grid{visibility:hidden}
   <div class="arrange-card">
     <div class="arrange-head"><p class="arrange-title" id="arrange-title">Arrange the paper</p><button id="arrange-close" type="button" aria-label="Close — back to the paper">✕</button></div>
     <p class="arrange-note">Put the sections in the order you like to read them. Changes save on the spot, and your arrangement lives on this device — a new device starts from the paper&rsquo;s own order.</p>
+    <p class="arrange-dragtip">⠿ Drag a section by its handle, or use the arrows.</p>
     <div id="arrange-pinned"></div>
     <p class="arrange-pin-note">Always first: the day&rsquo;s lead and the safety wire.</p>
     <div id="arrange-list"></div>
@@ -609,8 +619,8 @@ function applyOrder(){
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(fullOrder));}catch(e){}}
 function titleOf(u){return u.h2.textContent.replace(/[\u25B8\u25BE]/g,'').replace(/\s+/g,' ').trim();}
-function rowHTML(u,desc,first,last){
-  return '<div class="arrange-row" data-key="'+u.key+'"><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button></div></div>';
+function rowHTML(u,desc,first,last,col){
+  return '<div class="arrange-row" data-key="'+u.key+'" data-col="'+col+'"><span class="arrange-grip" aria-hidden="true" title="Drag to reorder">⠿</span><div class="arrange-txt"><b></b><span>'+desc+'</span></div><div class="arrange-btns"><button type="button" data-move="-1" aria-label="Move up" '+(first?'disabled':'')+'>&uarr;</button><button type="button" data-move="1" aria-label="Move down" '+(last?'disabled':'')+'>&darr;</button></div></div>';
 }
 function renderPanel(){
   var pin=document.getElementById('arrange-pinned');
@@ -630,7 +640,7 @@ function renderPanel(){
     html+='<p class="arrange-group">'+g[1]+'</p>';
     units.forEach(function(u,i){
       var meta=EDIT.filter(function(e){return e.key===u.key;})[0];
-      html+=rowHTML(u,meta.desc,i===0,i===units.length-1);
+      html+=rowHTML(u,meta.desc,i===0,i===units.length-1,g[0]);
     });
   });
   list.innerHTML=html;
@@ -665,6 +675,72 @@ document.getElementById('arrange-reset').addEventListener('click',function(){
   try{localStorage.removeItem(KEY);}catch(e){}
   applyOrder();renderPanel();
 });
+/* Drag (Lenwood-only experiment, Dave's direction, Dec 23, 2026): drag starts ONLY from the grip handle (touch-action:none lives on the handle alone, so the list still scrolls from anywhere else). The dragged row follows the pointer with a lifted shadow; siblings ease aside to open the gap; the list auto-scrolls near the overlay's edges. Buttons remain the accessible verb and the fallback. */
+var listEl=document.getElementById('arrange-list');
+var overlayEl=document.getElementById('arrange-overlay');
+var drag=null,scrollRAF=null;
+function dragRows(col){return Array.prototype.slice.call(listEl.querySelectorAll('.arrange-row[data-col="'+col+'"]'));}
+function endDrag(commit){
+  if(!drag)return;
+  var d=drag;drag=null;
+  if(scrollRAF){cancelAnimationFrame(scrollRAF);scrollRAF=null;}
+  document.body.classList.remove('arrange-dragging');
+  d.rows.forEach(function(r){r.style.transform='';r.classList.remove('dragging');});
+  if(commit&&d.target!==d.idx){
+    var keys=d.rows.map(function(r){return r.getAttribute('data-key');});
+    var moved=keys.splice(d.idx,1)[0];
+    keys.splice(d.target,0,moved);
+    var slots=[];
+    fullOrder.forEach(function(k,i){if(keys.indexOf(k)>=0)slots.push(i);});
+    keys.forEach(function(k,i){fullOrder[slots[i]]=k;});
+    save();applyOrder();renderPanel();
+    var row=listEl.querySelector('.arrange-row[data-key="'+moved+'"]');
+    if(row){row.classList.add('settled');setTimeout(function(){row.classList.remove('settled');},950);}
+  }
+}
+function autoScrollStep(){
+  if(!drag)return;
+  var r=overlayEl.getBoundingClientRect();
+  var y=drag.lastY;
+  if(y<r.top+64)overlayEl.scrollTop-=9;
+  else if(y>r.bottom-64)overlayEl.scrollTop+=9;
+  scrollRAF=requestAnimationFrame(autoScrollStep);
+}
+listEl.addEventListener('pointerdown',function(ev){
+  var grip=ev.target.closest?ev.target.closest('.arrange-grip'):null;
+  if(!grip||drag)return;
+  var row=grip.closest('.arrange-row');
+  if(!row)return;
+  ev.preventDefault();
+  var rows=dragRows(row.getAttribute('data-col'));
+  var tops=rows.map(function(r){return r.getBoundingClientRect().top;});
+  var heights=rows.map(function(r){return r.offsetHeight;});
+  drag={row:row,rows:rows,idx:rows.indexOf(row),target:rows.indexOf(row),startY:ev.clientY,startScroll:overlayEl.scrollTop,tops:tops,heights:heights,h:row.offsetHeight,lastY:ev.clientY};
+  row.classList.add('dragging');
+  row.style.transform='translateY(0px) scale(1.02)';
+  document.body.classList.add('arrange-dragging');
+  try{grip.setPointerCapture(ev.pointerId);}catch(e){}
+  scrollRAF=requestAnimationFrame(autoScrollStep);
+});
+listEl.addEventListener('pointermove',function(ev){
+  if(!drag)return;
+  drag.lastY=ev.clientY;
+  var totalDy=(ev.clientY-drag.startY)+(overlayEl.scrollTop-drag.startScroll);
+  drag.row.style.transform='translateY('+totalDy+'px) scale(1.02)';
+  var center=(drag.tops[drag.idx]+drag.h/2)+totalDy;
+  var target=0;
+  drag.rows.forEach(function(r,i){if(i===drag.idx)return;var c=drag.tops[i]+drag.heights[i]/2;if(c<center)target++;});
+  drag.target=target;
+  drag.rows.forEach(function(r,i){
+    if(i===drag.idx)return;
+    var shift=0;
+    if(drag.idx<target&&i>drag.idx&&i<=target)shift=-drag.h;
+    else if(target<drag.idx&&i<drag.idx&&i>=target)shift=drag.h;
+    r.style.transform=shift?('translateY('+shift+'px)'):'';
+  });
+});
+listEl.addEventListener('pointerup',function(){endDrag(true);});
+listEl.addEventListener('pointercancel',function(){endDrag(false);});
 document.getElementById('arrange-list').addEventListener('click',function(ev){
   var b=ev.target.closest?ev.target.closest('button[data-move]'):null;
   if(!b||b.disabled)return;
