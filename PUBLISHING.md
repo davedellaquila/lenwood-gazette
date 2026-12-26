@@ -705,7 +705,22 @@ preserve all of it, and the section registry inside `arrange-script`
 (the EDIT list) must gain any new section the paper adds.**
 
 **STRUCTURE GATE — check before every publish (added Dec 23, 2026,
-after a day of editions shipped with broken nesting):** the front
+after a day of editions shipped with broken nesting):** **RECURRED
+Dec 26, 2026:** the Morning Edition shipped with the same six section
+divs unclosed (#safety-wire, #weather-events, #today-events,
+#week-events, #landmark-of-the-day, #community-wire — Russian-doll
+nesting, implicitly closed by </main>) while its report claimed the
+gate passed; the desk repaired it the same morning. A claimed pass is
+not a pass: the gate is a PARSED-DOM check — parse the built page
+(e.g. Python html.parser) and confirm NO section div is implicitly
+closed and <main>'s children are exactly the section units; eyeballing
+the source does not count. The same morning's repair also fixed the
+section-anchor resolver in BOTH the ticker and brand-menu scripts: an
+h2's anchor is its own id, else its NEXT SIBLING's id (this paper's
+uniform h2-then-div markup), else its host's id — never the ancestor
+first: an h2 sitting inside another section's div (Hill Roads inside
+#safety-wire) otherwise steals that section's anchor, and "Today in
+the Valley" silently dropped out of the menu and ticker. the front
 page's sections must be SIBLINGS — `<main>`'s children are exactly the
 section units in editorial order (h2 + body), `<aside>`'s children are
 exactly the sidebar units, and the Suggestion Box + colophon sit AFTER
@@ -887,7 +902,13 @@ name at the left of the top bar is a button (`#brand-btn`, wrapped in
 script builds the list live from the page's own `<h2>`s — the same
 section set as the edition ticker, resolved the same way — so sections
 that come and go stay right with no hand maintenance; it appends a
-separator and the Editions Archive link. Choosing a section jumps to it
+separator and the Editions Archive link, then **About** (`#colophon`,
+added Dec 26, 2026 at Dave's direction — the About link moved out of the
+top bar into the BOTTOM of this menu; the same day's change removed the
+top bar's static "Front Page" link and its static Editions Archive link
+(Dec 26 earlier), so the top-bar nav carries only "Sister Paper" — the
+menu holds About + the archive, and the masthead nameplate itself
+(`h1 a.mh-home`, color/decoration inherited) is the way home). Choosing a section jumps to it
 and closes the menu; an outside tap/click or Esc also closes;
 `aria-expanded` tracks the state. The menu is anchored left under the
 name (Lenwood's name sits at the bar's left edge — NOT centered like

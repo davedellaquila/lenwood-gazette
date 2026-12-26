@@ -48,6 +48,7 @@ h2{font-size:22px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin:2
 #brand-btn{background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:8px 16px;box-shadow:0 2px 8px rgba(0,0,0,.20);white-space:nowrap}
 #brand-btn:active{background:rgba(11,114,133,.12)}
 #brand-btn[aria-expanded="true"]{outline:3px solid var(--gold);outline-offset:2px}
+.masthead h1 a.mh-home{color:inherit;text-decoration:none}
 #brand-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;width:max-content;min-width:250px;max-width:min(92vw,430px);max-height:62vh;overflow:auto;background:var(--paper);border:1px solid var(--border);border-top:3px double var(--ink);border-radius:12px;box-shadow:0 14px 34px rgba(16,38,46,.28);padding:6px}
 #brand-menu a{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14.5px;font-weight:600;line-height:1.25}
 #brand-menu a:active,#brand-menu a:hover{background:rgba(11,114,133,.12)}
@@ -195,7 +196,7 @@ body.arrange-dragging{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
-<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="font:inherit;color:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px">🗞️ The Lenwood Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="index.html">Front Page</a><a href="#colophon">About</a><a href="https://fiddletowngazette.com/">Sister Paper</a></nav><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 3" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><button id="arrange-btn" type="button" aria-haspopup="dialog">🗂️ Arrange the paper</button>
+<div class="topbar"><span class="brand-wrap"><button id="brand-btn" type="button" aria-haspopup="true" aria-expanded="false" style="font:inherit;color:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px">🗞️ The Lenwood Gazette <span aria-hidden="true" style="color:var(--gold);font-size:14px">▾</span></button><div id="brand-menu" hidden role="menu" aria-label="Jump to a section"></div></span><nav><a href="https://fiddletowngazette.com/">Sister Paper</a></nav><div class="fsctl" role="group" aria-label="Text size"><button type="button" class="fs-btn fs-down" id="fs-down" aria-label="Smaller text">A</button><span class="fs-dots"><button type="button" class="fs-dot" data-lvl="0" aria-label="Text size level 1 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="1" aria-label="Text size level 2 of 3" aria-pressed="false"></button><button type="button" class="fs-dot" data-lvl="2" aria-label="Text size level 3 of 3" aria-pressed="false"></button></span><button type="button" class="fs-btn fs-up" id="fs-up" aria-label="Larger text">A</button></div><button id="arrange-btn" type="button" aria-haspopup="dialog">🗂️ Arrange the paper</button>
 <span class="tb-readers" title="Readers today / readers all-time: the first number is how many readers have visited today; the second is the all-time total since counting began on Nov 15, 2026. If the readers-today number is showing in red, you’re being counted for the first time today — you are that reader. Each reader counts once a day, by a scrambled code that is discarded nightly — no names, no tracking, just the count.">👁 <span data-rc-today></span> / <span data-rc-total></span></span><a class="header-tip" href="https://ko-fi.com/davedellaquila" target="_blank" rel="noopener" aria-label="Tip Jar — if this page helped you, you can leave Dave a tip on Ko-fi"><span class="jar" aria-hidden="true">🫙</span><span>Tip Jar</span></a></div>
 
 <header class="masthead fx-yule">
@@ -315,7 +316,7 @@ body.arrange-dragging{-webkit-user-select:none;user-select:none}
 <!-- ================= MASTHEAD TREATMENT · END ================= -->
 
   <div class="kicker">San Jose &amp; the Santa Clara Valley · Updated all day</div>
-  <h1>The Lenwood Gazette</h1>
+  <h1><a class="mh-home" href="index.html">The Lenwood Gazette</a></h1>
   <p class="mast-callout">San Jose to Santa Cruz — and the mountains between</p>
   <p class="dateline"><!-- EDITION:DATE -->Saturday, December 26, 2026<!-- /EDITION:DATE --> · <!-- EDITION:NAME -->Morning Edition &mdash; published 6:00 AM PT<!-- /EDITION:NAME --></p>
   <div><span class="weatherbug">🌧️ Saturday: rain this morning, then showers and thunderstorms 10:00 AM&ndash;4:00 PM (100%, &frac34;&ndash;1 in possible, gusts to 33 mph), high near 58&deg;F, clearing tonight (low 44&deg;F) &middot; 🌊 Coastal Flood WARNING on the Bay shoreline until today 3:00 PM &mdash; up to 2.3 ft at high tide; San Francisco high tide 2.3 ft above normal at 12:24 PM &middot; 🌊 Pacific coast: Coastal Flood Advisory through today 3:00 PM (up to 2.3 ft), Beach Hazards Statement through today 4:00 PM (breaking waves 13&ndash;20 ft), High Surf Advisory today 4:00 PM&ndash;Sunday 4:00 PM (20&ndash;25 ft) &middot; 💨 Wind Advisory for the Pacific coast until today 1:00 PM, gusts 45 mph &middot; 🥶 Cold Weather Advisory for the Santa Clara Valley Sunday 1:00&ndash;9:00 AM, lows 33&ndash;38&deg;F &middot; ☀️ Sunday sunny near 61&deg;F, then rain returns Monday (100%, 1&ndash;2 in) &middot; 🚧 Hill crossings clear at the 5:56 AM Caltrans read; SR-92 high wind advisory at the San Mateo&ndash;Hayward Bridge stands (NWS &amp; Caltrans &mdash; Lenwood / South San Jose, checked ~6:00 AM)</span></div>
@@ -375,12 +376,14 @@ body.arrange-dragging{-webkit-user-select:none;user-select:none}
     <p style="margin-top:8px"><b>Niles Canyon (SR-84)</b> — Fremont through the canyon to Sunol, beside Alameda Creek. No Caltrans camera in the canyon. Read 5:56 AM: the report&rsquo;s entries sit outside the canyon segment &mdash; the Cache Slough Ferry closure in Solano County, and one-way controlled traffic at Woodside Rd for utility work whose stated window (9:00 AM&ndash;3:00 PM, Monday thru Tuesday) ran through December 15 &mdash; past, on the report&rsquo;s own dates; no current restriction is printed for the canyon segment. <a href="https://roads.dot.ca.gov/roadscell.php?roadnumber=84">Caltrans road report</a>.</p>
     <p class="meta">Anything breaking on these roads — a closure, a slide, one-way control — joins the Safety Wire above at the next check.</p>
   </div>
+  </div>
   <h2>🌦️ Weather Events — the sky as news</h2>
   <div id="weather-events">
     <div class="item"><p><b>The storm day: rain all morning, thunderstorms midday, then a clear, cold night.</b> Rain before 10:00 AM gives way to showers and thunderstorms between 10:00 AM and 4:00 PM, then rain likely into the evening (100% for the day, three quarters to an inch of new rain, southwest gusts to 33 mph). Tonight then clears, low near 44&deg;F &mdash; the setup for Sunday morning&rsquo;s cold. Plan today&rsquo;s errands for wet roads, and expect low spots and creek paths to run high. <span class="ev-src">Source: NWS San Francisco &mdash; Lenwood point forecast, checked ~6:00 AM.</span></p></div>
     <div class="item"><p><b>After the rain, the cold: 33 to 38&deg;F Sunday morning.</b> A Cold Weather Advisory covers the Santa Clara Valley from 1:00 AM to 9:00 AM Sunday, December 27. Sunday itself is sunny near 61&deg;F &mdash; the calm between systems, because rain returns Sunday night into a wet Monday (100%, 1 to 2 inches possible). Cover tender plants and bring pets in tonight, before the cold arrives. <span class="ev-src">Source: NWS San Francisco &mdash; Lenwood point alerts and forecast, checked ~6:00 AM.</span></p></div>
     <div class="item"><p><b>Coastal flooding at the midday high tide; big surf through Sunday.</b> The Bay shoreline&rsquo;s Coastal Flood Warning and the Pacific coast&rsquo;s Coastal Flood Advisory both run through today 3:00 PM (up to 2.3 ft; San Francisco high tide 12:24 PM, 2.3 ft above normal); the Beach Hazards Statement runs through today 4:00 PM (breaking waves 13&ndash;20 ft), and the High Surf Advisory follows today 4:00 PM to Sunday 4:00 PM (20&ndash;25 ft). A coastal Wind Advisory runs until 1:00 PM today, gusts to 45 mph. Beach parking and low coastal roads can flood at high tide &mdash; check tide times before a coast run, and keep off the rocks. <span class="ev-src">Source: NWS San Francisco, Santa Cruz, Bay-shoreline and Lenwood point alerts and forecast, checked ~6:00 AM.</span></p></div>
   
+  </div>
   <h2>Today in the Valley — Saturday, December 26</h2>
   <div id="today-events">
     <p class="meta">Saturday, December 26 &mdash; the day after Christmas, in start-time order; a wet day, so every outdoor item carries the rain honestly</p>
@@ -394,6 +397,7 @@ body.arrange-dragging{-webkit-user-select:none;user-select:none}
     <div class="item"><p><b>All day &mdash; Kwanzaa begins.</b> &middot; Dr. Martin Luther King, Jr. Library, downtown San Jose &mdash; the library&rsquo;s Kwanzaa: A Celebration of Culture and Tradition runs all day today, the first day of the seven-day celebration. Note the wider holiday pattern: San Jose Public Library branches were closed December 24&ndash;25 and return to their regular Saturday hours today. <span class="ev-src">Source: SJSU / King Library listings via San Jose events roundups, checked ~6:00 AM.</span></p></div>
     <div class="item"><p><b>Santa Cruz and the coast today.</b> No separately verified dated public event on the Santa Cruz, Coastside, Saratoga, winery or San Lorenzo Valley desks beat today&rsquo;s rain for a listing this morning &mdash; the coast itself is the story, under the flood, beach-hazard, surf and wind alerts in the Safety Wire through this afternoon. The Boardwalk&rsquo;s New Year&rsquo;s Train run begins in the Week Ahead window and is listed there. <span class="ev-src">Source: the paper&rsquo;s Santa Cruz and Coastside desks, checked ~6:00 AM; NWS Santa Cruz point alerts.</span></p></div>
   
+  </div>
   <h2>The Week Ahead</h2>
   <div id="week-events">
     <p class="meta">Sunday, December 27 through Thursday, December 31 &mdash; in date order, holiday events first within a day, then by start time; today&rsquo;s events are in Today in the Valley above and are not repeated here</p>
@@ -404,6 +408,7 @@ body.arrange-dragging{-webkit-user-select:none;user-select:none}
     <div class="item"><p><b><span class="ev-time">Sun Dec 27&ndash;Thu Dec 31</span> &mdash; New Year&rsquo;s Train</b> &middot; Santa Cruz Beach Boardwalk, Santa Cruz &mdash; the Boardwalk&rsquo;s holiday train returns as the New Year&rsquo;s Train for the last days of the year, dated from tomorrow. <span class="ev-src">Source: Visit Santa Cruz County listings, checked Dec 24; carried at morning.</span></p></div>
     <div class="item"><p><b>Events-database check.</b> The Gold Country events database check carried from December 24 found no DWA or SCBMCC events inside this paper&rsquo;s map in the coming days &mdash; DWA&rsquo;s next database entry is its Camping While Awesome Classic Rally, April 29&ndash;May 2, 2027 at Parkfield, outside this paper&rsquo;s window, and no SCBMCC entry was found in the database; the database was not re-queried this morning, so this is that check carried forward and labeled as such. <span class="ev-src">Source: Gold Country events database, checked Dec 24 ~6:00 AM.</span></p></div>
   
+  </div>
   <h2 id="car-shows">🏁 Car Shows — the Bay Area circuit</h2>
     <p class="meta deck">In date order &middot; One-off shows and recurring meets alike</p>
     <div class="item"><p><b><span class="ev-time">Sat Dec 26, 7:00 AM&ndash;9:30 AM</span> &mdash; <a href="https://californiacarsandkulture.com/car-shows">Capitola Cars &amp; Coffee</a></b> &middot; Capitola Mall, 1855 41st Avenue, Capitola &mdash; the weekly Saturday gathering for classics and other enthusiast vehicles, 7:00&ndash;9:30 AM &mdash; Saturday&rsquo;s rain is likely to thin or cancel it; check before driving. <span class="ev-src">Source: California Cars &amp; Kulture, checked ~6:00 AM.</span></p></div>
@@ -427,12 +432,14 @@ body.arrange-dragging{-webkit-user-select:none;user-select:none}
     <p><b>Shadowbrook Restaurant — Capitola.</b> Classic American dining above Soquel Creek since 1947 &mdash; steak, prime rib, seafood and house-made desserts, reached by garden path, waterfalls, or the famous red hillside cable car.</p>
     <p class="meta">Detail card: <a href="https://places.lenwoodgazette.com/#/place/shadowbrook-restaurant">places.lenwoodgazette.com/#/place/shadowbrook-restaurant</a> · <a href="https://maps.apple.com/?ll=36.97464,-121.955442&amp;q=Shadowbrook%20Restaurant">Apple Maps</a></p>
   
+  </div>
   <h2>The Community Wire</h2>
   <div id="community-wire">
     <div class="item"><p><b>VTA &mdash; back to Saturday service after the holiday.</b> In its public holiday notice, the Valley Transportation Authority notes Christmas Day ran on a Sunday schedule with its offices closed; today service returns to the regular Saturday pattern. <span class="ev-src">Source: <a href="https://www.vta.org/faq/where-does-service-operate">VTA &mdash; holiday notice and service alert</a> (summarized in our own words).</span></p></div>
     <div class="item"><p><b>NWS Bay Area &mdash; the coast stack and Sunday&rsquo;s cold, in the office&rsquo;s own posts.</b> The National Weather Service&rsquo;s San Francisco Bay Area office&rsquo;s public posts carry its coastal-flood, beach-hazard, surf and wind guidance for today and its cold-weather guidance for Sunday morning. The desk&rsquo;s own morning check holds the picture: the flood warning and advisory run to 3:00 PM today, beach hazards to 4:00 PM, high surf today into Sunday, coastal wind until 1:00 PM, and a valley Cold Weather Advisory Sunday 1:00&ndash;9:00 AM &mdash; details lead the Safety Wire. <span class="ev-src">Source: NWS San Francisco Bay Area on Facebook (summarized in our own words).</span></p></div>
     <div class="item"><p>No other new pertinent post from an official or public Facebook page was verified at morning press time. Summaries here are always in our own words, attributed, and linked to the original.</p></div>
   
+  </div>
   <h2>🤓 Nerdy Stuff</h2>
   <div class="card" id="nerdy-stuff">
     <p class="kicker">Getting a little nerdy: the editor’s Substack pieces on how this paper — and the buddy system behind it — gets built.</p>
@@ -805,7 +812,7 @@ document.getElementById('sugg-send').addEventListener('click', function(){
   var seen={}, chips=[];
   document.querySelectorAll('h2').forEach(function(h2){
     var host=h2.closest('section[id],div[id],article[id]');
-    var id=h2.id||(host&&host.id)||(h2.nextElementSibling&&h2.nextElementSibling.id)||'';
+    var id=h2.id||(h2.nextElementSibling&&h2.nextElementSibling.id)||(host&&host.id)||'';
     var label=h2.textContent.trim().replace(/\s+/g,' ');
     if(h2.closest('.lead')){ label='The Lead'; if(!id){ var sec=h2.closest('section'); if(sec){ sec.id='the-lead'; id='the-lead'; } } }
     if(!id){ id=slug(label); if(id) h2.id=id; }
@@ -1376,7 +1383,7 @@ document.addEventListener('keydown',function(e){if(lbx.hidden)return;if(e.key===
   var seen={}, items=[];
   document.querySelectorAll('h2').forEach(function(h2){
     var host=h2.closest('section[id],div[id],article[id]');
-    var id=h2.id||(host&&host.id)||(h2.nextElementSibling&&h2.nextElementSibling.id)||'';
+    var id=h2.id||(h2.nextElementSibling&&h2.nextElementSibling.id)||(host&&host.id)||'';
     if(!id||seen[id]) return; seen[id]=1;
     var label=h2.textContent.trim().replace(/\s+/g,' ');
     if(h2.closest('.lead')) label='The Lead';
@@ -1392,6 +1399,7 @@ document.addEventListener('keydown',function(e){if(lbx.hidden)return;if(e.key===
   items.forEach(function(it){ add('#'+it.id, it.label); });
   var sep=document.createElement('div'); sep.className='bm-sep'; menu.appendChild(sep);
   add('archive.html','📚 Editions Archive');
+  add('#colophon','ℹ️ About');
   function open(){ menu.hidden=false; btn.setAttribute('aria-expanded','true'); }
   function close(){ menu.hidden=true; btn.setAttribute('aria-expanded','false'); }
   btn.addEventListener('click',function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
