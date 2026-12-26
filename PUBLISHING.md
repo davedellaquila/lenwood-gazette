@@ -904,7 +904,12 @@ as settled Dec 8, 2026. The menu sizes to its longest entry —
 `width:max-content`, links `white-space:nowrap`, `min-width:250px`,
 capped at `max-width:min(92vw,430px)` so it takes most of a narrow
 phone screen without running off it; NO section name ever wraps to two
-lines. Edition rebuilds preserve the
+lines. **Open-menu focus ring (Dec 26, 2026, Dave's direction, fleet
+rule from the Places page):** while the menu is open the pill carries
+the fleet focus ring — `#brand-btn[aria-expanded="true"]{outline:3px
+solid var(--gold);outline-offset:2px}` — driven by the aria-expanded
+state the BRAND script already toggles, so the ring clears the moment
+the menu closes. Preserve it in every rebuild. Edition rebuilds preserve the
 button markup, the `.brand-wrap`/`#brand-menu` styles, and the BRAND
 block verbatim; the top bar's even distribution and phone grouping are
 unaffected (the wrap is the flex item the plain name span used to be).
