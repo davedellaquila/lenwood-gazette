@@ -891,7 +891,20 @@ separator and the Editions Archive link. Choosing a section jumps to it
 and closes the menu; an outside tap/click or Esc also closes;
 `aria-expanded` tracks the state. The menu is anchored left under the
 name (Lenwood's name sits at the bar's left edge — NOT centered like
-Fiddletown's) with `max-width:88vw`. Edition rebuilds preserve the
+Fiddletown's). **Pill + no-wrap sizing (Dec 26, 2026, Dave's direction,
+mirroring the Fiddletown header-menu change):** the `#brand-btn` control
+is a PILL — `background:var(--paper)`, 1px `var(--border)` border,
+`border-radius:999px`, `padding:8px 16px`, soft shadow
+`0 2px 8px rgba(0,0,0,.20)`, `white-space:nowrap`, teal active tint —
+styled in the stylesheet, NOT inline (the button's inline style keeps
+only font/color/weight/cursor/flex). The pill rides in the sticky top
+bar, so the menu stays reachable from anywhere in the paper on desktop
+widths; on phone the top bar scrolls away and the section strip sticks,
+as settled Dec 8, 2026. The menu sizes to its longest entry —
+`width:max-content`, links `white-space:nowrap`, `min-width:250px`,
+capped at `max-width:min(92vw,430px)` so it takes most of a narrow
+phone screen without running off it; NO section name ever wraps to two
+lines. Edition rebuilds preserve the
 button markup, the `.brand-wrap`/`#brand-menu` styles, and the BRAND
 block verbatim; the top bar's even distribution and phone grouping are
 unaffected (the wrap is the flex item the plain name span used to be).
