@@ -704,21 +704,28 @@ The pieces: `arrange-boot` + `arrange-style` in the head,
 preserve all of it, and the section registry inside `arrange-script`
 (the EDIT list) must gain any new section the paper adds.**
 
-**QA GATE — ruling-driven page changes (Dave's order, Dec 31, 2026,
-placed by Project Buddy):** a change to a published page that comes
-from one of Dave's rulings is NOT reported to Dave or the main chat as
-done until QA Buddy has PASSED it on the served copy. When the change
-is live, the desk submits the gate package to QA Buddy's thread
-(🧪 QA Buddy, chat 40462fbb-bd8b-4aa4-a7b5-e38129326caf):
-(a) Dave's ruling VERBATIM — his actual words, not a summary;
-(b) what was changed, in plain words; (c) the served URL(s). QA's
-checks are ruling-shaped and presence-first (renames enumerated per
-item; removals absent from the served page AND from the source the
-next build draws from; styling compared rendered; behavior exercised
-end to end). A FAIL names the specific miss and bounces back to this
+**QA GATE — every shipped surface passes QA first (Dave's order,
+Dec 31, 2026, placed by Project Buddy; AMENDED the same day to
+fleet-wide coverage):** nothing this desk ships is reported to Dave
+or the main chat as done until QA Buddy has PASSED it. Coverage is
+every Lenwood Gazette surface the desk ships and reports done —
+published page changes of any origin (ruling-driven or not), and the
+Gazette email at PROOF stage where the pipeline produces one (submit
+proof + ruling BEFORE send; a sent email cannot be gated after the
+fact). When the work is live (or the proof is ready), the desk
+submits the gate package to QA Buddy's thread (🧪 QA Buddy, chat
+40462fbb-bd8b-4aa4-a7b5-e38129326caf): (a) Dave's ruling VERBATIM —
+his actual words, not a summary; (b) what was changed, in plain
+words; (c) the served URL(s) or the proof. QA's checks are
+ruling-shaped and presence-first, on served-copy-only evidence, with
+exhaustive counts, full-surface and state coverage, and volatile
+facts re-checked fresh at gate time (renames enumerated per item;
+removals absent from the served page AND from the source the next
+build draws from; styling compared rendered; behavior exercised end
+to end). A FAIL names the specific miss and bounces back to this
 desk — fix and resubmit. The desk's report of done carries QA's
-verdict. Routine editions and safety banners are not ruling-driven
-changes; the desk's own served-copy spot-check still applies to them.
+verdict. (First version of this passage, hours earlier the same day,
+covered ruling-driven page changes only; the amendment widened it.)
 
 **STRUCTURE GATE — check before every publish (added Dec 23, 2026,
 after a day of editions shipped with broken nesting):** **RECURRED
