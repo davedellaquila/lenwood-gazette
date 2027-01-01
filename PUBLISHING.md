@@ -228,11 +228,51 @@
 
 Any box unchecked → the item does not print.
 
+## One fact, one home — no duplicated weather or road reporting (Dave's direction, Jan 1, 2027)
+
+Dave, Jan 1, 2027: "On the gazette, make sure to reduce or eliminate the duplication of
+reporting on the weather and road conditions." Every weather or road fact is stated
+ONCE, in its home section; every other section points briefly instead of restating.
+De-duplication, not cutting coverage — no reader-needed information gets lost; it
+lives in its home and the pointers lead there.
+
+- **Safety banner** — the alert headline and the actionable essentials only (what,
+  where, the evacuation site and its phone number when there is one), one line on
+  what changed since the last banner, a compact source line, and a pointer to the
+  Safety Wire. Never a roads recital, a forecast, a transit summary, or a
+  source-by-source status review — those live in their sections.
+- **The Lead** — the day's story in brief: headline-level mentions with pointers
+  ("it leads the Safety Wire", "Weather Events has the full forecast"). No forecast
+  numbers, no road-by-road detail, no transit detail.
+- **Safety Wire** — the home for safety facts: evacuation orders and warnings,
+  weather ALERT status (watches/warnings in force, and that none stands), agency
+  status (city, county, water district), and transit service status (schedule,
+  reroutes, bus bridges). Forecast amounts and temperatures do NOT live here —
+  they are Weather Events' — and road-by-road conditions do NOT live here either:
+  the Safety Wire's roads item is a one-line summary pointing at the panel.
+- **Weather Events** — the home for the forecast: today's and tonight's weather,
+  amounts, temperatures, and the outlook (the next storm, the weekend). Alert
+  status is named only as a pointer to the Safety Wire.
+- **Hill & Mountain Roads** — the home for road conditions, road by road: every
+  closure, control, and clear report lives in the panel's own lines and nowhere
+  else in full. Other sections may say "the freeways are clear; one closure left"
+  in a single clause, never the list.
+- **Around Town** — headline briefs with pointers only ("See the Safety Wire",
+  "See Weather Events", "See Hill & Mountain Roads"); it restates no fact beyond
+  the headline phrase that names it.
+
+Before publishing, scan the built page for the day's top weather and road facts
+(the active alert, each closure, the forecast amounts): each may appear in full
+exactly once. A second full telling is a failed build — trim it to a pointer.
+
 ## Hourly safety poll
 Between editions, re-poll the Safety Wire hourly. A qualifying event (evacuation order
 or warning, major freeway closure, severe-weather warning, flood notice) triggers an
 out-of-cycle banner at the top of `index.html` (`#safety-banner`), stamped with its time.
-Routine changes wait for the next edition.
+Routine changes wait for the next edition. The banner follows the compact format in
+"One fact, one home" above: headline, actionable essentials, what changed, compact
+sources, pointer to the Safety Wire — never a full recital of roads, weather, or
+agency status.
 
 ## Archive
 Each edition is saved as `editions/YYYY-MM-DD-{morning,midday,evening}.html` and linked
